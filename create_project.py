@@ -13,7 +13,7 @@ folders = [
     "templates",
     "static",
     "uploads",
-    "tests",
+    "tests"
 ]
 
 # Files to create
