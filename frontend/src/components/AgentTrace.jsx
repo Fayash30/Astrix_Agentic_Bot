@@ -10,7 +10,31 @@ import {
 } from "lucide-react";
 
 import "../styles/trace.css";
+function getStepAppearance(item) {
+  const text = String(item).toLowerCase();
 
+  if (/\bweak\b/.test(text)) {
+    return {
+      className: "warning",
+      Icon: AlertCircle,
+    };
+  }
+
+  if (
+    text.includes("web fallback") ||
+    text.includes("tavily search")
+  ) {
+    return {
+      className: "web",
+      Icon: Globe,
+    };
+  }
+
+  return {
+    className: "success",
+    Icon: CheckCircle2,
+  };
+}
 const sourceLabels = {
   private_kb: "Private Knowledge Base",
   web: "External Web Evidence",
@@ -80,24 +104,33 @@ export default function AgentTrace({
           </div>
 
           <div className="trace-timeline">
-            {trace.map((item, index) => (
+                      
+          {trace.map((item, index) => {
+            const { className, Icon } = getStepAppearance(item);
+
+            return (
               <div
-                className="trace-step"
+                className={`trace-step ${className}`}
                 key={`${index}-${item}`}
                 style={{
                   animationDelay: `${Math.min(index, 10) * 80}ms`,
                 }}
               >
                 <div className="trace-step-icon">
-                  <CheckCircle2 size={19} />
+                  <Icon size={19} />
                 </div>
 
                 <div className="trace-step-content">
-                  <span>STEP {String(index + 1).padStart(2, "0")}</span>
+                  <span>
+                    STEP {String(index + 1).padStart(2, "0")}
+                  </span>
+
                   <strong>{item}</strong>
                 </div>
               </div>
-            ))}
+            );
+          })}
+
           </div>
         </>
       ) : (

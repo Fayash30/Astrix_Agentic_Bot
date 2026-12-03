@@ -29,20 +29,33 @@ export async function sendMessage(question) {
   return await parseResponse(response);
 }
 
+
 export async function ingestDocument(file, adminKey) {
   const formData = new FormData();
+
   formData.append("file", file);
 
-  const response = await fetch(`${API_BASE}/ingest`, {
-    method: "POST",
-    headers: {
-      "X-Admin-Key": adminKey,
-    },
-    body: formData,
-  });
+  try {
+    const response = await fetch(`${API_BASE}/ingest`, {
+      method: "POST",
+      headers: {
+        "X-Admin-Key": adminKey,
+      },
+      body: formData,
+    });
 
-  return handleResponse(response);
+    return await parseResponse(response);
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error(
+        "Unable to connect to Astrix. Please check the backend connection."
+      );
+    }
+
+    throw error;
+  }
 }
+
 
 export async function checkHealth() {
   const response = await fetch(`${API_BASE}/health`);

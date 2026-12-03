@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 
+import UploadModal from "./components/UploadModal";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import ChatWindow from "./components/ChatWindow";
@@ -25,7 +26,7 @@ export default function App() {
   } = useChat();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
+  const [uploadOpen, setUploadOpen] = useState(false);
   const [traceOpen, setTraceOpen] = useState(
     () => window.innerWidth > 1200
   );
@@ -70,8 +71,7 @@ export default function App() {
 
   function handleUpload() {
     setSidebarOpen(false);
-
-    alert("Document upload will be available in the next stage.");
+    setUploadOpen(true);
   }
 
   function handleInspectTrace(message) {
@@ -126,6 +126,12 @@ export default function App() {
         error={error && !selectedTraceId ? error : null}
         isOpen={traceOpen}
       />
+
+      {uploadOpen && (
+        <UploadModal
+          onClose={() => setUploadOpen(false)}
+        />
+      )}
     </div>
   );
 }
