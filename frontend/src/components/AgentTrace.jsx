@@ -14,6 +14,7 @@ import "../styles/trace.css";
 const sourceLabels = {
   private_kb: "Private Knowledge Base",
   web: "External Web Evidence",
+  web_search: "External Web Evidence",
   external_web: "External Web Evidence",
   no_evidence: "Insufficient Evidence",
 };
@@ -27,9 +28,13 @@ export default function AgentTrace({
 }) {
   const isPrivate = sourceUsed === "private_kb";
 
-  const isWeb = ["web", "external_web"].includes(
-    sourceUsed
-  );
+  const isWeb = [
+  "web",
+  "web_search",
+  "external_web",
+    ].includes(
+        sourceUsed
+    );
 
   const SourceIcon = isPrivate
     ? ShieldCheck

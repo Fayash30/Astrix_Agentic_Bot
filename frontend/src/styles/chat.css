@@ -630,3 +630,56 @@ a.source-card:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Welcome screen positioning */
+
+.empty-chat {
+  align-items: center;
+}
+
+.empty-chat .welcome-screen {
+  flex-shrink: 0;
+  margin: auto 0;
+  padding: 12px 0;
+}
+
+.empty-chat .welcome-icon {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 20px;
+}
+
+.empty-chat .suggestion-grid {
+  margin-top: 26px;
+}
+
+@media (max-height: 850px) {
+  .empty-chat {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .empty-chat .welcome-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+
+  .empty-chat .welcome-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .empty-chat .welcome-screen h1 {
+    font-size: 28px;
+  }
+
+  .empty-chat .suggestion-grid {
+    margin-top: 20px;
+  }
+
+  .empty-chat .suggestion-card {
+    padding: 14px;
+    gap: 6px;
+  }
+}

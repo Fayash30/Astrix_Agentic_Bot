@@ -26,7 +26,7 @@ export async function sendMessage(question) {
     body: JSON.stringify({ question }),
   });
 
-  return handleResponse(response);
+  return await parseResponse(response);
 }
 
 export async function ingestDocument(file, adminKey) {
@@ -47,4 +47,48 @@ export async function ingestDocument(file, adminKey) {
 export async function checkHealth() {
   const response = await fetch(`${API_BASE}/health`);
   return handleResponse(response);
+}
+
+async function parseResponse(response) {
+  const contentType =
+    response.headers.get("content-type") || "";
+
+  if (!response.ok) {
+    if ([502, 503, 504].includes(response.status)) {
+      throw new Error(
+        "The backend service is currently unavailable. Please try again later."
+      );
+    }
+
+    if (contentType.includes("application/json")) {
+      const data = await response.json().catch(() => null);
+
+      const detail =
+        typeof data?.detail === "string"
+          ? data.detail
+          : null;
+
+      throw new Error(
+        detail || `Request failed (${response.status}).`
+      );
+    }
+
+    throw new Error(
+      `Unable to complete the request (${response.status}).`
+    );
+  }
+
+  if (!contentType.includes("application/json")) {
+    throw new Error(
+      "The server returned an invalid response."
+    );
+  }
+
+  try {
+    return await response.json();
+  } catch {
+    throw new Error(
+      "The server returned an unreadable response."
+    );
+  }
 }

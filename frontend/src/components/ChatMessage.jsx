@@ -18,6 +18,7 @@ import SourceCard from "./SourceCard";
 const sourceLabels = {
   private_kb: "Private Knowledge",
   web: "Web Evidence",
+  web_search: "Web Evidence",
   external_web: "Web Evidence",
   no_evidence: "Insufficient Evidence",
 };
