@@ -13,7 +13,11 @@ folders = [
     "templates",
     "static",
     "uploads",
-    "tests"
+    "tests",
+    "frontend/src/components",
+    "frontend/src/services",
+    "frontend/src/hooks",
+    "frontend/src/styles",
 ]
 
 # Files to create
@@ -22,7 +26,17 @@ files = [
     "ingest_sample_kb.py",
     "requirements.txt",
     ".env",
-    "run.py"
+    "run.py",
+    "frontend/src/styles/global.css",
+    "frontend/src/hooks/useChat.js",
+    "frontend/src/services/api.js",
+    "frontend/src/components/Sidebar.jsx",
+    "frontend/src/components/ChatWindow.jsx",
+    "frontend/src/components/ChatMessage.jsx",
+    "frontend/src/components/ChatInput.jsx",
+    "frontend/src/components/AgentTrace.jsx",
+    "frontend/src/components/SourceCard.jsx",
+    "frontend/src/components/UploadModal.jsx",
 ]
 
 # Create Folders
