@@ -1,0 +1,237 @@
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 26px 18px 18px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Brand */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--accent-primary);
+  background: var(--accent-muted);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+}
+
+.brand-text h1 {
+  font-size: 29px;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  margin: 0;
+  font-weight: 750;
+}
+
+.brand-text h1 span {
+  color: var(--accent-primary);
+}
+
+.brand-text p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* New conversation */
+
+.new-chat-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  font-size: 13px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.new-chat-button:hover:not(:disabled) {
+  background: #6ee7b7;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 20px rgba(52, 211, 153, 0.15);
+}
+
+.new-chat-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Navigation */
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.section-label {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  margin: 0 0 8px 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-item:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  color: var(--accent-primary);
+  background: var(--accent-muted);
+  border-color: rgba(52, 211, 153, 0.12);
+}
+
+/* System information */
+
+.system-card {
+  padding: 14px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+
+.status-indicator.online {
+  background: var(--success);
+  box-shadow: 0 0 9px rgba(52, 211, 153, 0.5);
+}
+
+.status-indicator.offline {
+  background: var(--error);
+}
+
+.status-indicator.checking {
+  background: var(--warning);
+  animation: status-pulse 1.5s infinite;
+}
+
+.system-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.system-feature svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Company footer */
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 4px 0;
+  margin-top: 30px;
+  border-top: 1px solid var(--border-color);
+}
+
+.company-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+  border-radius: 10px;
+  color: var(--text-secondary);
+}
+
+.company-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.company-info strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.company-info span {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.sidebar-close {
+  display: none !important;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (max-width: 768px) {
+  .sidebar-close {
+    display: grid !important;
+    margin-left: auto;
+  }
+}
