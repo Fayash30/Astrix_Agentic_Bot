@@ -6,9 +6,10 @@ export default function useChat() {
   const [messages, setMessages] = useState([]);
   const [trace, setTrace] = useState([]);
   const [sourceUsed, setSourceUsed] = useState(null);
+  const [selectedTraceId, setSelectedTraceId] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
-    
+
   const requestInProgress = useRef(false);
 
   async function askAgent(question) {
@@ -18,17 +19,20 @@ export default function useChat() {
 
     requestInProgress.current = true;
 
-    const userMessage = {
-      id: crypto.randomUUID(),
-      role: "user",
-      content: query,
-    };
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: crypto.randomUUID(),
+        role: "user",
+        content: query,
+      },
+    ]);
 
-    setMessages((prev) => [...prev, userMessage]);
     setIsLoading(true);
     setError(null);
     setTrace([]);
     setSourceUsed(null);
+    setSelectedTraceId(null);
 
     try {
       const data = await sendMessage(query);
@@ -43,8 +47,11 @@ export default function useChat() {
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
-      setTrace(data.trace || []);
-      setSourceUsed(data.source_used);
+
+      setTrace(assistantMessage.trace);
+      setSourceUsed(assistantMessage.source);
+      setSelectedTraceId(assistantMessage.id);
+
     } catch (err) {
       setError(err.message);
       setTrace(["Request failed"]);
@@ -54,12 +61,21 @@ export default function useChat() {
     }
   }
 
+  function inspectTrace(message) {
+    if (requestInProgress.current) return;
+
+    setTrace(message.trace || []);
+    setSourceUsed(message.source || null);
+    setSelectedTraceId(message.id);
+  }
+
   function clearChat() {
     if (requestInProgress.current) return;
 
     setMessages([]);
     setTrace([]);
     setSourceUsed(null);
+    setSelectedTraceId(null);
     setError(null);
   }
 
@@ -67,9 +83,11 @@ export default function useChat() {
     messages,
     trace,
     sourceUsed,
+    selectedTraceId,
     isLoading,
     error,
     askAgent,
+    inspectTrace,
     clearChat,
   };
 }

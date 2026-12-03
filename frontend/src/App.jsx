@@ -1,9 +1,10 @@
 
 import { useEffect, useState } from "react";
-import { Orbit, Workflow } from "lucide-react";
 
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
+import ChatWindow from "./components/ChatWindow";
+import AgentTrace from "./components/AgentTrace";
 
 import useChat from "./hooks/useChat";
 import { checkHealth } from "./services/api";
@@ -15,7 +16,11 @@ export default function App() {
     messages,
     trace,
     sourceUsed,
+    selectedTraceId,
     isLoading,
+    error,
+    askAgent,
+    inspectTrace,
     clearChat,
   } = useChat();
 
@@ -28,7 +33,6 @@ export default function App() {
   const [backendStatus, setBackendStatus] =
     useState("checking");
 
-  // Check backend connectivity
   useEffect(() => {
     let active = true;
 
@@ -67,8 +71,12 @@ export default function App() {
   function handleUpload() {
     setSidebarOpen(false);
 
-    // Temporary until UploadModal is implemented.
     alert("Document upload will be available in the next stage.");
+  }
+
+  function handleInspectTrace(message) {
+    inspectTrace(message);
+    setTraceOpen(true);
   }
 
   return (
@@ -77,7 +85,6 @@ export default function App() {
         !traceOpen ? "trace-hidden" : ""
       }`}
     >
-      {/* Mobile overlay */}
       {sidebarOpen && (
         <button
           className="panel-overlay"
@@ -86,7 +93,6 @@ export default function App() {
         />
       )}
 
-      {/* Left sidebar */}
       <Sidebar
         onNewChat={handleNewChat}
         onUpload={handleUpload}
@@ -96,53 +102,30 @@ export default function App() {
         onClose={() => setSidebarOpen(false)}
       />
 
-      {/* Main workspace */}
       <main className="main-workspace">
         <Topbar
           onToggleSidebar={() => setSidebarOpen(true)}
-          onToggleTrace={() => setTraceOpen(
-            (prev) => !prev
-          )}
+          onToggleTrace={() => setTraceOpen((prev) => !prev)}
           traceOpen={traceOpen}
         />
 
-        {/* Temporary welcome screen */}
-        <section className="workspace-content">
-          <div className="welcome-screen">
-            <div className="welcome-icon">
-              <Orbit size={48} strokeWidth={1.5} />
-            </div>
-
-            <h1>How can I help you?</h1>
-
-            <p>
-              Your enterprise knowledge, intelligently
-              connected. Get reliable answers to IT
-              support questions with Astrix.
-            </p>
-          </div>
-        </section>
+        <ChatWindow
+          messages={messages}
+          isLoading={isLoading}
+          error={error}
+          onSend={askAgent}
+          onInspectTrace={handleInspectTrace}
+          selectedTraceId={selectedTraceId}
+        />
       </main>
 
-      {/* Temporary agent trace */}
-      <aside
-        className={`trace-panel ${
-          !traceOpen ? "closed" : ""
-        }`}
-      >
-        <h2>Agent Trace</h2>
-
-        <p>
-          Explore how Astrix retrieves knowledge,
-          evaluates evidence and generates answers.
-        </p>
-
-        <div className="trace-placeholder">
-          <Workflow size={28} strokeWidth={1.5} />
-
-          <p>Awaiting your first request.</p>
-        </div>
-      </aside>
+      <AgentTrace
+        trace={trace}
+        sourceUsed={sourceUsed}
+        isLoading={isLoading}
+        error={error && !selectedTraceId ? error : null}
+        isOpen={traceOpen}
+      />
     </div>
   );
 }

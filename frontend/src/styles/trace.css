@@ -1,0 +1,182 @@
+
+.trace-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trace-header h2 {
+  margin: 0;
+}
+
+.trace-header svg {
+  color: var(--accent-primary);
+}
+
+.trace-complete {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 25px 0;
+  padding: 10px 12px;
+  color: var(--accent-primary);
+  background: var(--accent-muted);
+  border: 1px solid rgba(52, 211, 153, 0.12);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.trace-section-label {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 22px;
+}
+
+/* Execution timeline */
+
+.trace-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.trace-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 25px;
+  animation: fade-in 0.35s ease both;
+}
+
+.trace-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 0;
+  left: 13px;
+  width: 1px;
+  background: rgba(52, 211, 153, 0.22);
+}
+
+.trace-step-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-muted);
+  color: var(--accent-primary);
+}
+
+.trace-step-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.trace-step-content span {
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.trace-step-content strong {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Final source */
+
+.final-source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+  padding: 17px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.final-source-card > span {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+.final-source-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.final-source-value strong {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.final-source-value svg {
+  flex-shrink: 0;
+}
+
+.final-source-value.private {
+  color: var(--accent-primary);
+}
+
+.final-source-value.web {
+  color: var(--accent-secondary);
+}
+
+/* Loading and error states */
+
+.trace-loading,
+.trace-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 30px 15px;
+  margin-top: 25px;
+  text-align: center;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.trace-loading svg {
+  color: var(--accent-primary);
+}
+
+.trace-loading strong,
+.trace-error strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.trace-loading span,
+.trace-error span {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.trace-error {
+  color: var(--error);
+  border-color: rgba(248, 113, 113, 0.2);
+}
