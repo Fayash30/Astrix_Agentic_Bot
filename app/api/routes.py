@@ -1,3 +1,5 @@
+import logging
+from uuid import UUID, uuid4
 from pathlib import Path
 from fastapi import APIRouter, UploadFile, File, HTTPException, Header
 from pydantic import BaseModel, Field
@@ -9,30 +11,73 @@ from app.services.audit import write_audit
 
 settings = get_settings()
 router = APIRouter(prefix="/api")
+logger = logging.getLogger(__name__)
 
 class ChatRequest(BaseModel):
-    question: str= Field(min_length=2, max_length=3000)
+    question: str = Field(
+        min_length=2,
+        max_length=3000
+    )
+
+    conversation_id: UUID | None = None
+
+class ChatResponse(BaseModel):
+    conversation_id: UUID
+    answer: str
+    source_used: str
+    trace: list[str]
+    citations: list[dict]
+    rewritten_query: str
+    contextualized_question: str
 
 @router.get("/health")
 def health():
     return {"status":"ok", "service": settings.app_name}
 
-@router.post("/chat")
-def chat(payload: ChatRequest):
-    try:
-        result = ask(payload.question)
-        write_audit(payload.question, result["source_used"], result.get("trace", []))
 
-        return {
-            "answer": result["answer"],
-            "source_used": result["source_used"],
-            "trace": result.get("trace", []),
-            "citations":result.get("citations", []),
-            "rewritten_query": result.get("current_query", payload.question)
-        }
+@router.post("/chat", response_model=ChatResponse)
+def chat(payload: ChatRequest):
+
+    conversation_id = (
+        payload.conversation_id or uuid4()
+    )
+
+    try:
+        result = ask(
+            question=payload.question,
+            conversation_id=str(conversation_id)
+        )
+
+        write_audit(
+            payload.question,
+            result["source_used"],
+            result.get("trace", [])
+        )
+
+        return ChatResponse(
+            conversation_id=conversation_id,
+            answer=result["answer"],
+            source_used=result["source_used"],
+            trace=result.get("trace", []),
+            citations=result.get("citations", []),
+            rewritten_query=result.get(
+                "current_query",
+                payload.question
+            ),
+            contextualized_question=result.get(
+                "contextualized_question",
+                payload.question
+            )
+        )
 
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e)) from e
+        logger.exception("Chat request failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to process your request. Please try again."
+        ) from e
+
 
 
 @router.post("/ingest")
