@@ -18,6 +18,8 @@ folders = [
     "frontend/src/services",
     "frontend/src/hooks",
     "frontend/src/styles",
+    "evaluation",
+    "evaluation/reports"
 ]
 
 # Files to create
@@ -37,6 +39,10 @@ files = [
     "frontend/src/components/AgentTrace.jsx",
     "frontend/src/components/SourceCard.jsx",
     "frontend/src/components/UploadModal.jsx",
+    "evaluation/init.py",
+    "evaluation/dataset.json",
+    "evaluation/metrics.py",
+    "evaluation/runner.py"
 ]
 
 # Create Folders
