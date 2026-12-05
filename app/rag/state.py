@@ -18,6 +18,15 @@ class EvidenceGrade(BaseModel):
         description="Whether evidence is sufficient to answer"
     )
 
+class ContextualizedQuestion(BaseModel):
+    standalone_question: str = Field(
+        min_length=1,
+        description=(
+            "A self-contained question that preserves "
+            "the user's original intent and resolves "
+            "references using conversation history."
+        )
+    )
 
 class AgentState(TypedDict):
     # Conversation memory
@@ -25,6 +34,7 @@ class AgentState(TypedDict):
 
     # Current request
     question: str
+    contextualized_question: str
     current_query: str
 
     # Retrieved evidence
