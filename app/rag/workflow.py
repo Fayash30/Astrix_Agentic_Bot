@@ -1,6 +1,8 @@
 import logging
 from typing import Literal
-from langchain_core.messages import AIMessage
+from uuid import uuid4
+from langchain_core.messages import AIMessage, HumanMessage
+from langgraph.checkpoint.memory import InMemorySaver
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_tavily import TavilySearch
 from langgraph.graph import StateGraph, START, END
@@ -10,6 +12,7 @@ from app.rag.vectorstore import get_retriever
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
+checkpointer = InMemorySaver()
 
 _llm = None
 _web_search = None
@@ -180,6 +183,17 @@ def insufficient(state: AgentState):
         "trace": add_trace(state, "Stopped → insufficient reliable evidence"),
     }
 
+def save_response(state: AgentState):
+    return {
+        "messages": [
+            AIMessage(content=state["answer"])
+        ],
+        "trace": add_trace(
+            state,
+            "Conversation memory updated"
+        ),
+    }
+
 def build_graph():
     graph = StateGraph(AgentState)
     for name, fn in {
@@ -193,6 +207,7 @@ def build_graph():
         "generate_from_web": generate_from_web,
         "direct_answer": direct_answer,
         "insufficient": insufficient,
+        "save_response": save_response,
     }.items():
         graph.add_node(name, fn)
 
@@ -209,16 +224,30 @@ def build_graph():
         "generate_from_web": "generate_from_web", "rewrite_query": "rewrite_query", "insufficient": "insufficient"
     })
     graph.add_edge("rewrite_query", "retrieve_kb")
-    graph.add_edge("generate_from_kb", END)
-    graph.add_edge("generate_from_web", END)
-    graph.add_edge("direct_answer", END)
-    graph.add_edge("insufficient", END)
-    return graph.compile()
+    graph.add_edge("generate_from_kb", "save_response")
+    graph.add_edge("generate_from_web", "save_response")
+    graph.add_edge("direct_answer", "save_response")
+    graph.add_edge("insufficient", "save_response")
+
+    graph.add_edge("save_response", END)
+    return graph.compile(checkpointer=checkpointer)
 
 agent_graph = build_graph()
 
-def ask(question: str):
+def ask(question: str, conversation_id: str | None = None):
+
+    thread_id = conversation_id or str(uuid4())
+
+    config = {
+        "configurable": {
+            "thread_id": thread_id
+        }
+    }
+
     initial: AgentState = {
+        "messages" : [
+            HumanMessage(content=question)
+        ],
         "question": question,
         "current_query": question,
         "kb_docs": [],
@@ -231,4 +260,4 @@ def ask(question: str):
         "trace": [],
         "citations": [],
     }
-    return agent_graph.invoke(initial)
+    return agent_graph.invoke(initial, config=config)

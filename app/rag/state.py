@@ -1,23 +1,43 @@
-from typing import List, Literal
+from typing import Annotated, List, Literal
 from typing_extensions import TypedDict
+
 from pydantic import BaseModel, Field
 from langchain_core.documents import Document
+from langchain_core.messages import BaseMessage
+from langgraph.graph.message import add_messages
+
 
 class RouteDecision(BaseModel):
-    route: Literal["kb", "direct"] = Field(description="kb for IT/support questions; direct for greetings/simple chat")
+    route: Literal["kb", "direct"] = Field(
+        description="kb for IT/support questions; direct for greetings/simple chat"
+    )
+
 
 class EvidenceGrade(BaseModel):
-    grade: Literal["good", "weak"] = Field(description="Whether evidence is sufficient to answer")
+    grade: Literal["good", "weak"] = Field(
+        description="Whether evidence is sufficient to answer"
+    )
+
 
 class AgentState(TypedDict):
+    # Conversation memory
+    messages: Annotated[List[BaseMessage], add_messages]
+
+    # Current request
     question: str
     current_query: str
+
+    # Retrieved evidence
     kb_docs: List[Document]
     web_results: str
     kb_grade: str
     web_grade: str
+
+    # Response
     answer: str
     source_used: str
+    citations: List[dict]
+
+    # Execution tracking
     retry_count: int
     trace: List[str]
-    citations: List[dict]
