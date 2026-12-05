@@ -11,6 +11,11 @@ export default function useChat() {
   const [error, setError] = useState(null);
 
   const requestInProgress = useRef(false);
+  const conversationId = useRef(null);
+
+  if (conversationId.current === null) {
+    conversationId.current = crypto.randomUUID();
+  }
 
   async function askAgent(question) {
     const query = question.trim();
@@ -35,13 +40,24 @@ export default function useChat() {
     setSelectedTraceId(null);
 
     try {
-      const data = await sendMessage(query);
+      const data = await sendMessage(
+        query,
+      conversationId.current
+    );
+
+    if (data.conversation_id !== conversationId.current) {
+    throw new Error(
+      "Conversation synchronization failed. Please start a new conversation."
+    );
+}
 
       const assistantMessage = {
         id: crypto.randomUUID(),
         role: "assistant",
         content: data.answer,
         source: data.source_used,
+        contextualizedQuestion: data.contextualized_question || query,
+        rewrittenQuery: data.rewritten_query || query,
         citations: data.citations || [],
         trace: data.trace || [],
       };
@@ -71,6 +87,8 @@ export default function useChat() {
 
   function clearChat() {
     if (requestInProgress.current) return;
+
+    conversationId.current = crypto.randomUUID();
 
     setMessages([]);
     setTrace([]);

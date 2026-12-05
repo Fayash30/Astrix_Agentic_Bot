@@ -17,17 +17,32 @@ async function handleResponse(response) {
   return data;
 }
 
-export async function sendMessage(question) {
-  const response = await fetch(`${API_BASE}/chat`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ question }),
-  });
 
-  return await parseResponse(response);
+export async function sendMessage(question, conversationId) {
+  try {
+    const response = await fetch(`${API_BASE}/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        question,
+        conversation_id: conversationId,
+      }),
+    });
+
+    return await parseResponse(response);
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error(
+        "Unable to connect to Astrix. Please check the backend connection."
+      );
+    }
+
+    throw error;
+  }
 }
+
 
 
 export async function ingestDocument(file, adminKey) {
