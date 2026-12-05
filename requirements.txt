@@ -3,6 +3,7 @@ uvicorn
 jinja2
 python-multipart
 pydantic-settings
+langgraph-checkpoint-sqlite
 langgraph
 langchain-core
 langchain-community

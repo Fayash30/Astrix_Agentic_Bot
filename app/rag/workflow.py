@@ -3,7 +3,7 @@ import logging
 from typing import Literal
 from uuid import uuid4
 from langchain_core.messages import AIMessage, HumanMessage
-from langgraph.checkpoint.memory import InMemorySaver
+from app.rag.memory import checkpointer
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_tavily import TavilySearch
 from langgraph.graph import StateGraph, START, END
@@ -18,7 +18,6 @@ from app.rag.state import (
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
-checkpointer = InMemorySaver()
 
 ASTRIX_IDENTITY = """
 You are Astrix, the enterprise IT support assistant

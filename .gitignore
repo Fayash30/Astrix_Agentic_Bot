@@ -1,2 +1,17 @@
 .env
 .venv
+# SQLite conversation memory
+data/astrix_memory.db
+data/astrix_memory.db-wal
+data/astrix_memory.db-shm
+data/astrix_memory.db-journal
+
+# Local persistence tests
+data/test_memory.db*
+
+# Generated evaluation reports
+# evaluation/reports/
+
+# Python cache
+__pycache__/
+*.pyc
