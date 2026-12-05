@@ -7,10 +7,22 @@ from langchain_core.messages import BaseMessage
 from langgraph.graph.message import add_messages
 
 
+
 class RouteDecision(BaseModel):
-    route: Literal["kb", "direct"] = Field(
-        description="kb for IT/support questions; direct for greetings/simple chat"
+    route: Literal[
+        "kb",
+        "direct",
+        "out_of_scope",
+        "clarify"
+    ] = Field(
+        description=(
+            "kb for IT support questions; "
+            "direct for greetings and assistant identity; "
+            "out_of_scope for unrelated requests; "
+            "clarify for ambiguous requests"
+        )
     )
+
 
 
 class EvidenceGrade(BaseModel):
