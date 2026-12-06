@@ -1,19 +1,24 @@
 
 import { useEffect, useState } from "react";
-
 import DeleteModal from "./components/DeleteModal";
 import UploadModal from "./components/UploadModal";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import ChatWindow from "./components/ChatWindow";
 import AgentTrace from "./components/AgentTrace";
-
+import { LogOut, Loader2 } from "lucide-react";
+import Login from "./components/Login";
+import useAuth from "./hooks/useAuth";
+import "./styles/auth.css";
 import useChat from "./hooks/useChat";
 import { checkHealth } from "./services/api";
-
 import "./styles/layout.css";
 
-export default function App() {
+function Workspace({
+  onLogout,
+  authLoading,
+  authError,
+}) {
   const {
     messages,
     trace,
@@ -140,6 +145,33 @@ export default function App() {
           onToggleTrace={() => setTraceOpen((prev) => !prev)}
           traceOpen={traceOpen}
         />
+        <div style={{
+          display: "flex",
+          justifyContent: "flex-end",
+          padding: "8px 16px",
+          gap: "12px",
+          alignItems: "center",
+        }}>
+
+          {authError && (
+            <span className="auth-error" role="alert">
+              {authError}
+            </span>
+          )}
+
+          <button
+            type="button"
+            className="auth-logout"
+            onClick={onLogout}
+            disabled={
+              authLoading || isLoading || isRestoring
+            }
+          >
+            <LogOut size={15} />
+            Sign out
+          </button>
+
+        </div>
 
         <ChatWindow
           messages={messages}
@@ -173,5 +205,52 @@ export default function App() {
         />
       )}
     </div>
+  );
+}
+
+export default function App() {
+
+  const {
+    authenticated,
+    checking,
+    loading,
+    error,
+    signIn,
+    signOut,
+  } = useAuth();
+
+
+  if (checking) {
+    return (
+      <main className="auth-screen">
+        <div className="auth-checking">
+          <Loader2
+            size={20}
+            className="auth-spinner"
+          />
+          Initializing secure workspace...
+        </div>
+      </main>
+    );
+  }
+
+
+  if (!authenticated) {
+    return (
+      <Login
+        onLogin={signIn}
+        loading={loading}
+        error={error}
+      />
+    );
+  }
+
+
+  return (
+    <Workspace
+      onLogout={signOut}
+      authLoading={loading}
+      authError={error}
+    />
   );
 }

@@ -106,6 +106,16 @@ async function parseResponse(response) {
     );
   }
 
+  if (
+    response.status === 401 &&
+    !response.url.includes("/auth/login") &&
+    !response.url.includes("/ingest")
+  ) {
+    window.dispatchEvent(
+      new Event("astrix:unauthorized")
+    );
+  }
+
   if (!contentType.includes("application/json")) {
     throw new Error(
       "The server returned an invalid response."
@@ -146,6 +156,40 @@ export async function deleteConversation(conversationId) {
       method: "DELETE",
     }
   );
+
+  return parseResponse(response);
+}
+
+
+export async function login(password) {
+  const response = await fetch(`${API_BASE}/auth/login`, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ password }),
+  });
+
+  return parseResponse(response);
+}
+
+
+export async function getSession() {
+  const response = await fetch(`${API_BASE}/auth/session`, {
+    credentials: "same-origin",
+    cache: "no-store",
+  });
+
+  return parseResponse(response);
+}
+
+
+export async function logout() {
+  const response = await fetch(`${API_BASE}/auth/logout`, {
+    method: "POST",
+    credentials: "same-origin",
+  });
 
   return parseResponse(response);
 }
