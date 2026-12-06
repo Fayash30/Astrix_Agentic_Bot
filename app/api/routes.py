@@ -9,6 +9,15 @@ from app.rag.vectorstore import add_documents
 from app.services.ingestion import load_file, chunk_documents, SUPPORTED
 from app.services.audit import write_audit
 from fastapi import Query
+from fastapi import Request, Depends
+from pydantic import SecretStr
+
+from app.core.security import (
+    limiter,
+    require_session,
+    verify_demo_password,
+    verify_admin_key,
+)
 
 from app.services.conversations import (
     list_conversations,
@@ -42,8 +51,54 @@ def health():
     return {"status":"ok", "service": settings.app_name}
 
 
-@router.post("/chat", response_model=ChatResponse)
-def chat(payload: ChatRequest):
+class LoginRequest(BaseModel):
+    password: SecretStr
+
+
+@router.post("/auth/login")
+@limiter.limit("5/minute")
+def login(request: Request, payload: LoginRequest):
+
+    if not verify_demo_password(
+        payload.password.get_secret_value()
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid password"
+        )
+
+    request.session.clear()
+    request.session["authenticated"] = True
+
+    return {"authenticated": True}
+
+
+@router.get("/auth/session")
+def session_status(request: Request):
+
+    return {
+        "authenticated": (
+            request.session.get("authenticated") is True
+        )
+    }
+
+
+@router.post("/auth/logout")
+def logout(request: Request):
+
+    request.session.clear()
+
+    return {"authenticated": False}
+
+
+
+@router.post(
+    "/chat",
+    response_model=ChatResponse,
+    dependencies=[Depends(require_session)]
+)
+@limiter.limit("5/minute")
+def chat(request: Request, payload: ChatRequest):
 
     conversation_id = (
         payload.conversation_id or uuid4()
@@ -87,10 +142,12 @@ def chat(payload: ChatRequest):
 
 
 
-@router.post("/ingest")
+@router.post(
+    "/ingest",
+    dependencies=[Depends(require_session)]
+)
 async def ingest(file: UploadFile = File(...), x_admin_key: str = Header(default="")):
-    if x_admin_key != settings.admin_api_key:
-        raise HTTPException(status_code=401, detail="Invalid admin key")
+    verify_admin_key(x_admin_key)
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in SUPPORTED:
         raise HTTPException(status_code=400, detail=f"Supported: {', '.join(sorted(SUPPORTED))}")
@@ -105,7 +162,10 @@ async def ingest(file: UploadFile = File(...), x_admin_key: str = Header(default
 
 
 
-@router.get("/conversations")
+@router.get(
+    "/conversations",
+    dependencies=[Depends(require_session)]
+)
 def conversations(
     limit: int = Query(default=50, ge=1, le=100)
 ):
@@ -116,7 +176,10 @@ def conversations(
     }
 
 
-@router.get("/conversations/{conversation_id}")
+@router.get(
+    "/conversations/{conversation_id}",
+    dependencies=[Depends(require_session)]
+)
 def conversation_detail(conversation_id: UUID):
 
     conversation = get_conversation(
@@ -132,7 +195,10 @@ def conversation_detail(conversation_id: UUID):
     return conversation
 
 
-@router.delete("/conversations/{conversation_id}")
+@router.delete(
+    "/conversations/{conversation_id}",
+    dependencies=[Depends(require_session)]
+)
 def remove_conversation(conversation_id: UUID):
 
     deleted = delete_conversation(

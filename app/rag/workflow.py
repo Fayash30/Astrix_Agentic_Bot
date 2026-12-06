@@ -266,8 +266,19 @@ Otherwise return weak. JSON: {{"grade":"good"}} or {{"grade":"weak"}}.
 """)
     return {"kb_grade": grade.grade, "trace": add_trace(state, f"KB evidence grade → {grade.grade.upper()}")}
 
-def after_kb(state: AgentState) -> Literal["generate_from_kb", "search_web"]:
-    return "generate_from_kb" if state["kb_grade"] == "good" else "search_web"
+def after_kb(state: AgentState) -> Literal[
+    "generate_from_kb",
+    "search_web",
+    "insufficient"
+]:
+
+    if state["kb_grade"] == "good":
+        return "generate_from_kb"
+
+    if not settings.web_search_enabled:
+        return "insufficient"
+
+    return "search_web"
 
 def search_web(state: AgentState):
     result = web_search_tool().invoke({"query": state["current_query"]})
@@ -413,9 +424,14 @@ def clarify(state: AgentState):
 
 def insufficient(state: AgentState):
     return {
-        "answer": "I couldn't find enough reliable evidence in the company knowledge base or external search to answer confidently. Please contact the IT help desk or provide more details.",
+        "answer": (
+            "I couldn't find enough reliable evidence "
+            "to answer confidently. Please contact the "
+            "IT help desk or provide more details."
+        ),
         "source_used": "insufficient_evidence",
         "trace": add_trace(state, "Stopped → insufficient reliable evidence"),
+        "citations": [],
     }
 
 
@@ -487,9 +503,15 @@ def build_graph():
         }
     )
     graph.add_edge("retrieve_kb", "grade_kb")
-    graph.add_conditional_edges("grade_kb", after_kb, {
-        "generate_from_kb": "generate_from_kb", "search_web": "search_web"
-    })
+    graph.add_conditional_edges(
+        "grade_kb",
+        after_kb,
+        {
+            "generate_from_kb": "generate_from_kb",
+            "search_web": "search_web",
+            "insufficient": "insufficient",
+        }
+    )
     graph.add_edge("search_web", "grade_web")
     graph.add_conditional_edges("grade_web", after_web, {
         "generate_from_web": "generate_from_web", "rewrite_query": "rewrite_query", "insufficient": "insufficient"

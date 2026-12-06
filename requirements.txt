@@ -4,6 +4,8 @@ jinja2
 python-multipart
 pydantic-settings
 langgraph-checkpoint-sqlite
+itsdangerous
+slowapi
 langgraph
 langchain-core
 langchain-community

@@ -16,7 +16,12 @@ class Settings(BaseSettings):
     google_model: str = "gemini-3.5-flash-lite"
     top_k: int = 4
     max_retries: int = 1
-    admin_api_key: str = "change-me"
+    admin_api_key: str = ""
+    demo_password: str = ""
+    session_secret: str = ""
+    session_https_only: bool = False
+    web_search_enabled: bool = False   
+    max_upload_bytes: int = 10 * 1024 * 1024
     audit_db_path: str = str(BASE_DIR / "data" / "audit.db")
     upload_dir: str = str(BASE_DIR / "uploads") # Change to cloud in production
     sample_kb_dir: str = str(BASE_DIR / "data" / "sample_kb")
