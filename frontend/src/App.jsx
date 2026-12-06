@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 
+import DeleteModal from "./components/DeleteModal";
 import UploadModal from "./components/UploadModal";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
@@ -39,6 +40,7 @@ export default function App() {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const [traceOpen, setTraceOpen] = useState(
     () => window.innerWidth > 1200
   );
@@ -81,6 +83,15 @@ export default function App() {
     setSidebarOpen(false);
   }
 
+  function handleDeleteRequest(id) {
+    const target = conversations.find(
+      (item) => item.conversation_id === id
+    );
+
+    if (target) {
+      setDeleteTarget(target);
+    }
+  }
   function handleUpload() {
     setSidebarOpen(false);
     setUploadOpen(true);
@@ -118,7 +129,7 @@ export default function App() {
           isRestoring={isRestoring}
           historyError={historyError}
           onOpenConversation={handleOpenConversation}
-          onDeleteConversation={removeConversation}
+          onDeleteConversation={handleDeleteRequest}
           onReloadHistory={reloadHistory}
         />
 
@@ -151,6 +162,14 @@ export default function App() {
       {uploadOpen && (
         <UploadModal
           onClose={() => setUploadOpen(false)}
+        />
+        
+      )}
+      {deleteTarget && (
+        <DeleteModal
+          conversation={deleteTarget}
+          onClose={() => setDeleteTarget(null)}
+          onConfirm={removeConversation}
         />
       )}
     </div>

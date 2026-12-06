@@ -286,50 +286,47 @@ export default function useChat() {
   }
 
 
+  
   async function removeConversation(id) {
 
-    if (
-      requestInProgress.current ||
-      historyInProgress.current
-    ) {
-      return;
-    }
-
-    const confirmed = window.confirm(
-      "Delete this conversation? This action cannot be undone."
-    );
-
-    if (!confirmed) return;
-
-    historyInProgress.current = true;
-
-    setIsRestoring(true);
-    setHistoryError(null);
-
-    try {
-      await deleteConversation(id);
-
-      setConversations((prev) =>
-        prev.filter(
-          (item) => item.conversation_id !== id
-        )
-      );
-
-      if (id === conversationId.current) {
-        activateConversation(crypto.randomUUID());
-        resetChatState();
+      if (
+        requestInProgress.current ||
+        historyInProgress.current
+      ) {
+        throw new Error("Please wait for the current operation.");
       }
 
-      await refreshConversations();
+      historyInProgress.current = true;
 
-    } catch (err) {
-      setHistoryError(err.message);
+      setIsRestoring(true);
+      setHistoryError(null);
 
-    } finally {
-      historyInProgress.current = false;
-      setIsRestoring(false);
+      try {
+        await deleteConversation(id);
+
+        setConversations((prev) =>
+          prev.filter(
+            (item) => item.conversation_id !== id
+          )
+        );
+
+        if (id === conversationId.current) {
+          activateConversation(crypto.randomUUID());
+          resetChatState();
+        }
+
+        await refreshConversations();
+
+      } catch (err) {
+        setHistoryError(err.message);
+        throw err;
+
+      } finally {
+        historyInProgress.current = false;
+        setIsRestoring(false);
+      }
     }
-  }
+
 
 
   async function reloadHistory() {
