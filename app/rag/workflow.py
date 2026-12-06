@@ -418,16 +418,38 @@ def insufficient(state: AgentState):
         "trace": add_trace(state, "Stopped → insufficient reliable evidence"),
     }
 
+
 def save_response(state: AgentState):
+
+    trace = add_trace(
+        state,
+        "Conversation memory updated"
+    )
+
     return {
         "messages": [
-            AIMessage(content=state["answer"])
+            AIMessage(
+                content=state["answer"],
+                additional_kwargs={
+                    "source_used": state.get(
+                        "source_used", ""
+                    ),
+                    "citations": state.get(
+                        "citations", []
+                    ),
+                    "trace": trace,
+                    "contextualized_question": state.get(
+                        "contextualized_question", ""
+                    ),
+                    "rewritten_query": state.get(
+                        "current_query", ""
+                    ),
+                }
+            )
         ],
-        "trace": add_trace(
-            state,
-            "Conversation memory updated"
-        ),
+        "trace": trace,
     }
+
 
 def build_graph():
     graph = StateGraph(AgentState)

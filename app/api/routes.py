@@ -8,6 +8,13 @@ from app.rag.workflow import ask
 from app.rag.vectorstore import add_documents
 from app.services.ingestion import load_file, chunk_documents, SUPPORTED
 from app.services.audit import write_audit
+from fastapi import Query
+
+from app.services.conversations import (
+    list_conversations,
+    get_conversation,
+    delete_conversation,
+)
 
 settings = get_settings()
 router = APIRouter(prefix="/api")
@@ -95,3 +102,50 @@ async def ingest(file: UploadFile = File(...), x_admin_key: str = Header(default
     chunks = chunk_documents(docs)
     ids = add_documents(chunks)
     return {"message": "Document indexed", "file": dest.name, "chunks": len(chunks), "ids_created": len(ids)} 
+
+
+
+@router.get("/conversations")
+def conversations(
+    limit: int = Query(default=50, ge=1, le=100)
+):
+    return {
+        "conversations": list_conversations(
+            limit=limit
+        )
+    }
+
+
+@router.get("/conversations/{conversation_id}")
+def conversation_detail(conversation_id: UUID):
+
+    conversation = get_conversation(
+        str(conversation_id)
+    )
+
+    if conversation is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation not found"
+        )
+
+    return conversation
+
+
+@router.delete("/conversations/{conversation_id}")
+def remove_conversation(conversation_id: UUID):
+
+    deleted = delete_conversation(
+        str(conversation_id)
+    )
+
+    if not deleted:
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation not found"
+        )
+
+    return {
+        "message": "Conversation deleted",
+        "conversation_id": str(conversation_id)
+    }

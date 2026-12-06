@@ -73,11 +73,11 @@ def deterministic_metrics(result, expected):
 
         "citation_coverage": (
             int(
-                actual_source in {"private_kb", "web"}
+                actual_source in {"private_kb", "web_search"}
                 and bool(result.get("citations"))
             )
             if expected["expected_source"]
-            in {"private_kb", "web"}
+            in {"private_kb", "web_search"}
             else None
         )
     }
@@ -92,7 +92,7 @@ def extract_evidence(result):
             for doc in result.get("kb_docs", [])
         )
 
-    if source == "web":
+    if source == "web_search":
         return result.get("web_results", "")
 
     return ""
