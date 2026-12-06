@@ -235,3 +235,154 @@
     margin-left: auto;
   }
 }
+
+/* Persistent conversation history */
+
+.sidebar-top {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.history-section {
+  min-width: 0;
+}
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.history-heading .section-label {
+  margin: 0;
+}
+
+.history-refresh {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.history-refresh:hover {
+  color: var(--accent-primary);
+  background: var(--accent-muted);
+}
+
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.conversation-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background 150ms ease;
+}
+
+.conversation-item:hover {
+  background: var(--bg-elevated);
+}
+
+.conversation-active {
+  color: var(--accent-primary);
+  background: var(--accent-muted);
+  border-color: rgba(52, 211, 153, 0.15);
+}
+
+.conversation-open {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.conversation-open svg {
+  flex-shrink: 0;
+}
+
+.conversation-open span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.conversation-active .conversation-open {
+  color: var(--accent-primary);
+}
+
+.conversation-delete {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  margin-right: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.conversation-delete:hover {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.history-refresh:disabled,
+.conversation-open:disabled,
+.conversation-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.history-empty {
+  margin: 5px 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.history-error {
+  margin: 5px 0 10px;
+  color: #f87171;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.conversation-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.conversation-list::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 4px;
+}

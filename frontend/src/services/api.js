@@ -120,3 +120,32 @@ async function parseResponse(response) {
     );
   }
 }
+
+export async function getConversations() {
+  const response = await fetch(
+    `${API_BASE}/conversations`
+  );
+
+  return parseResponse(response);
+}
+
+
+export async function getConversation(conversationId) {
+  const response = await fetch(
+    `${API_BASE}/conversations/${encodeURIComponent(conversationId)}`
+  );
+
+  return parseResponse(response);
+}
+
+
+export async function deleteConversation(conversationId) {
+  const response = await fetch(
+    `${API_BASE}/conversations/${encodeURIComponent(conversationId)}`,
+    {
+      method: "DELETE",
+    }
+  );
+
+  return parseResponse(response);
+}

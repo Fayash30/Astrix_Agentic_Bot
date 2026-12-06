@@ -19,11 +19,23 @@ export default function App() {
     sourceUsed,
     selectedTraceId,
     isLoading,
+    isRestoring,
     error,
+    historyError,
+    conversations,
+    activeConversationId,
     askAgent,
     inspectTrace,
     clearChat,
+    openConversation,
+    removeConversation,
+    reloadHistory,
   } = useChat();
+
+  async function handleOpenConversation(id) {
+    await openConversation(id);
+    setSidebarOpen(false);
+  }
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -93,14 +105,23 @@ export default function App() {
         />
       )}
 
-      <Sidebar
-        onNewChat={handleNewChat}
-        onUpload={handleUpload}
-        isLoading={isLoading}
-        backendStatus={backendStatus}
-        isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-      />
+        <Sidebar
+          onNewChat={handleNewChat}
+          onUpload={handleUpload}
+          isLoading={isLoading || isRestoring}
+          backendStatus={backendStatus}
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+
+          conversations={conversations}
+          activeConversationId={activeConversationId}
+          isRestoring={isRestoring}
+          historyError={historyError}
+          onOpenConversation={handleOpenConversation}
+          onDeleteConversation={removeConversation}
+          onReloadHistory={reloadHistory}
+        />
+
 
       <main className="main-workspace">
         <Topbar
@@ -111,7 +132,7 @@ export default function App() {
 
         <ChatWindow
           messages={messages}
-          isLoading={isLoading}
+          isLoading={isLoading || isRestoring}
           error={error}
           onSend={askAgent}
           onInspectTrace={handleInspectTrace}
