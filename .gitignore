@@ -10,7 +10,7 @@ data/astrix_memory.db-journal
 data/test_memory.db*
 
 # Generated evaluation reports
-# evaluation/reports/
+evaluation/reports/
 
 # Python cache
 __pycache__/
@@ -21,3 +21,28 @@ data/test_conversations.db*
 
 # Frontend conversation history test database
 data/test_ui_history.db*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Uploaded documents
+/uploads/
+
+# Frontend generated files
+/frontend/node_modules/
+/frontend/dist/
+
+# Development caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.logdata/*.db
+uploads/
