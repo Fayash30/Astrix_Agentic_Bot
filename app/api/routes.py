@@ -13,7 +13,17 @@ from fastapi import Request, Depends
 from pydantic import SecretStr
 from starlette.concurrency import run_in_threadpool
 from threading import Lock
+from app.core.security import (
+    require_owner,
+    current_owner,
+)
 
+from app.services.access import (
+    can_access,
+    claim_conversation,
+    consume_guest_question,
+    remaining_questions,
+)
 from app.core.security import (
     limiter,
     require_session,
@@ -71,20 +81,85 @@ def login(request: Request, payload: LoginRequest):
         )
 
     request.session.clear()
-    request.session["authenticated"] = True
 
-    return {"authenticated": True}
+    request.session.update({
+        "authenticated": True,
+        "role": "owner",
+        "owner_id": "owner",
+    })
 
+    return {
+        "authenticated": True,
+        "role": "owner",
+    }
+
+
+@router.post("/auth/guest")
+@limiter.limit("3/minute")
+def guest_login(request: Request):
+
+    if not settings.guest_access_enabled:
+        raise HTTPException(
+            status_code=403,
+            detail="Guest access is disabled"
+        )
+
+    if request.session.get("authenticated") is True:
+
+        role = request.session.get("role")
+
+        if role == "owner":
+            return {
+                "authenticated": True,
+                "role": "owner",
+            }
+
+        if role == "guest" and request.session.get("owner_id"):
+            return {
+                "authenticated": True,
+                "role": "guest",
+                "remaining_questions": remaining_questions(
+                    request.session["owner_id"]
+                ),
+            }
+
+    guest_id = str(uuid4())
+
+    request.session.clear()
+
+    request.session.update({
+        "authenticated": True,
+        "role": "guest",
+        "owner_id": guest_id,
+    })
+
+    return {
+        "authenticated": True,
+        "role": "guest",
+        "remaining_questions": remaining_questions(guest_id),
+    }
 
 @router.get("/auth/session")
 def session_status(request: Request):
 
-    return {
-        "authenticated": (
-            request.session.get("authenticated") is True
-        )
-    }
+    try:
+        require_session(request)
+    except HTTPException:
+        return {"authenticated": False}
 
+    role = request.session["role"]
+
+    return {
+        "authenticated": True,
+        "role": role,
+        "remaining_questions": (
+            remaining_questions(
+                request.session["owner_id"]
+            )
+            if role == "guest"
+            else None
+        ),
+    }
 
 @router.post("/auth/logout")
 def logout(request: Request):
@@ -112,6 +187,19 @@ def chat(request: Request, payload: ChatRequest):
             detail="A workspace operation is in progress. Please try again."
         )
     try:
+        owner_id = current_owner(request)
+
+        claim_conversation(
+            conversation_id=str(conversation_id),
+            owner_id=owner_id,
+            already_exists=(
+                get_conversation(str(conversation_id))
+                is not None
+            )
+        )
+
+        if request.session["role"] == "guest":
+            consume_guest_question(owner_id)
         result = ask(
             question=payload.question,
             conversation_id=str(conversation_id)
@@ -138,6 +226,8 @@ def chat(request: Request, payload: ChatRequest):
                 payload.question
             )
         )
+    except HTTPException:
+        raise
 
     except Exception as e:
         logger.exception("Chat request failed")
@@ -154,7 +244,7 @@ def chat(request: Request, payload: ChatRequest):
 
 @router.post(
     "/ingest",
-    dependencies=[Depends(require_session)]
+    dependencies=[Depends(require_owner)]
 )
 @limiter.limit("3/minute")
 async def ingest(
@@ -268,21 +358,29 @@ async def ingest(
     dependencies=[Depends(require_session)]
 )
 def conversations(
+    request: Request,
     limit: int = Query(default=50, ge=1, le=100)
 ):
     return {
         "conversations": list_conversations(
-            limit=limit
+            limit=limit,
+            owner_id=current_owner(request)
         )
     }
-
 
 @router.get(
     "/conversations/{conversation_id}",
     dependencies=[Depends(require_session)]
 )
-def conversation_detail(conversation_id: UUID):
-
+def conversation_detail(request: Request, conversation_id: UUID):
+    if not can_access(
+        str(conversation_id),
+        current_owner(request)
+    ):
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation not found"
+        )
     conversation = get_conversation(
         str(conversation_id)
     )
@@ -301,7 +399,7 @@ def conversation_detail(conversation_id: UUID):
     "/conversations/{conversation_id}",
     dependencies=[Depends(require_session)]
 )
-def remove_conversation(conversation_id: UUID):
+def remove_conversation(request: Request, conversation_id: UUID):
 
     if not operation_lock.acquire(blocking=False):
         raise HTTPException(
@@ -310,6 +408,14 @@ def remove_conversation(conversation_id: UUID):
         )
 
     try:
+        if not can_access(
+            str(conversation_id),
+            current_owner(request)
+        ):
+            raise HTTPException(
+                status_code=404,
+                detail="Conversation not found"
+            )
         deleted = delete_conversation(
             str(conversation_id)
         )

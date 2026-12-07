@@ -1,6 +1,5 @@
-
+from app.services.access import can_access
 from uuid import UUID
-
 from app.rag.memory import checkpointer
 from app.rag.workflow import agent_graph
 
@@ -99,7 +98,7 @@ def get_conversation(conversation_id: str):
         ]
     }
 
-def list_conversations(limit: int = 50):
+def list_conversations(limit: int = 50, owner_id: str= "owner"):
 
     conversations = []
     seen = set()
@@ -133,6 +132,9 @@ def list_conversations(limit: int = 50):
     # Its lock should now be released.
     for thread_id in thread_ids:
 
+        if not can_access(thread_id, owner_id):
+            continue
+        
         conversation = get_conversation(thread_id)
 
         if conversation is None:

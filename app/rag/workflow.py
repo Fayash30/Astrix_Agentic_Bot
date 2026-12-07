@@ -321,7 +321,11 @@ def after_kb(state: AgentState) -> Literal[
 def search_web(state: AgentState):
     if not settings.web_search_enabled:
         raise RuntimeError("External web search is disabled")
-    result = web_search_tool().invoke({"query": state["current_query"]})
+    public_query = state["question"].strip()
+
+    result = web_search_tool().invoke({
+        "query": public_query
+    })
     lines, citations = [], []
     if isinstance(result, dict):
         if result.get("answer"):
