@@ -8,6 +8,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_tavily import TavilySearch
 from langgraph.graph import StateGraph, START, END
 from app.core.config import get_settings
+from langchain_core.rate_limiters import InMemoryRateLimiter
 from app.rag.vectorstore import get_retriever
 from app.rag.state import (
     AgentState,
@@ -69,17 +70,31 @@ SECURITY RULES:
 _llm = None
 _web_search = None
 
+# Shared Gemini rate limiter — approximately 12 RPM.
+_llm_rate_limiter = InMemoryRateLimiter(
+    requests_per_second=0.2,
+    check_every_n_seconds=0.1,
+    max_bucket_size=1,
+)
+
+
 def llm():
     global _llm
+
     if _llm is None:
         if not settings.google_api_key:
             raise RuntimeError("GOOGLE_API_KEY is missing")
+
         _llm = ChatGoogleGenerativeAI(
             model=settings.google_model,
             temperature=0,
             api_key=settings.google_api_key,
+            rate_limiter=_llm_rate_limiter,
+            max_retries=0,
         )
+
     return _llm
+
 
 def message_text(message: AIMessage) -> str:
     content = message.content
