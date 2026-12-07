@@ -226,7 +226,8 @@ export default function useChat() {
       setSelectedTraceId(assistantMessage.id);
 
       localStorage.setItem(STORAGE_KEY, currentId);
-
+      
+      requestInProgress.current = false;
       await refreshConversations();
 
     } catch (err) {

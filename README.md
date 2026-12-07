@@ -18,7 +18,7 @@ Enterprise IT teams maintain policies, troubleshooting guides and service-desk r
 
 Astrix prioritizes internal knowledge, evaluates retrieved evidence and falls back to public web search when appropriate. It maintains conversation context, provides source references and exposes an execution trace so users can understand which retrieval and decision steps were taken.
 
-![Private knowledge answer and execution trace](docs/images/private-kb.webp)
+![Private knowledge answer and execution trace](docs/images/private-kb.png)
 
 ## Key capabilities
 
@@ -74,7 +74,7 @@ Ask: **How do I troubleshoot Microsoft Teams error CAA20002?**
 
 When internal evidence is insufficient, the agent can search public sources and grade the results before generating an answer with web references.
 
-<!-- Add the verified web fallback screenshot here: docs/images/web-fallback.webp -->
+![Web Fallback response](docs/images/web-fallback.png)
 
 ### Context-aware follow-up
 
@@ -82,7 +82,7 @@ After asking about the company VPN, ask: **What if it doesn't connect?**
 
 The contextualization step resolves the reference to the VPN before retrieval. Conversations and response metadata can be restored from persistent storage.
 
-<!-- Add the verified follow-up screenshot here: docs/images/contextual-memory.webp -->
+![Contextual Memory](docs/images/contextual-memory.png)
 
 ## Repository structure
 
