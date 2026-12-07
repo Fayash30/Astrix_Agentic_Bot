@@ -12,7 +12,8 @@ class Settings(BaseSettings):
     pinecone_api_key: str = ""
     pinecone_index_name: str = "fde-it-support-rag"
     pinecone_namespace: str = "company-it-kb"
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_model: str = "llama-text-embed-v2"
+    database_url: str = ""
     google_model: str = "gemini-3.5-flash-lite"
     top_k: int = 4
     max_retries: int = 1

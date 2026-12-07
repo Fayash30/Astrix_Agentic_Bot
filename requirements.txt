@@ -19,7 +19,5 @@ pypdf
 python-docx
 python-dotenv
 langchain
-langchain-huggingface
-sentence-transformers
 ipykernel
 beautifulsoup4

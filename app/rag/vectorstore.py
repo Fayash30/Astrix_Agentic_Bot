@@ -1,6 +1,6 @@
 import time
 from pinecone import Pinecone , ServerlessSpec
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_core.embeddings import Embeddings
 from langchain_pinecone import PineconeVectorStore
 from app.core.config import get_settings
 
@@ -12,40 +12,109 @@ _vectorstore = None
 
 
 EMBEDDING_DIMENSIONS = {
-    "sentence-transformers/all-minilm-l6-v2": 384,
-    "all-minilm-l6-v2": 384,
+    "llama-text-embed-v2": 1024,
 }
 
 
+def get_embedding_dimension(
+    model_name: str | None = None
+) -> int:
 
-def get_embedding_dimension(model_name: str | None = None) -> int:
-    name = (model_name or settings.embedding_model or "").strip()
-    if not name:
-        raise RuntimeError("Embedding model is not configured")
+    name = (
+        model_name or settings.embedding_model
+    ).strip().lower()
 
-    normalized = name.lower()
-    if normalized in EMBEDDING_DIMENSIONS:
-        return EMBEDDING_DIMENSIONS[normalized]
-    if "all-minilm-l6-v2" in normalized:
-        return 384
+    if name not in EMBEDDING_DIMENSIONS:
+        raise ValueError(
+            f"Unsupported embedding model: {name}"
+        )
 
-    raise ValueError(
-        f"Unsupported embedding model '{model_name or settings.embedding_model}' for Pinecone. "
-        "Add the matching dimension to EMBEDDING_DIMENSIONS."
-    )
+    return EMBEDDING_DIMENSIONS[name]
 
+
+class PineconeHostedEmbeddings(Embeddings):
+
+    def __init__(self):
+        self.client = Pinecone(
+            api_key=settings.pinecone_api_key
+        )
+        self.model = settings.embedding_model
+        self.dimension = get_embedding_dimension()
+        self.batch_size = 32
+
+    def _embed(
+        self,
+        texts: list[str],
+        input_type: str
+    ) -> list[list[float]]:
+
+        vectors = []
+
+        for start in range(
+            0, len(texts), self.batch_size
+        ):
+
+            batch = texts[
+                start:start + self.batch_size
+            ]
+
+            response = self.client.inference.embed(
+                model=self.model,
+                inputs=batch,
+                parameters={
+                    "input_type": input_type,
+                    "truncate": "END",
+                    "dimension": self.dimension,
+                },
+            )
+
+            for item in response.data:
+
+                vector = list(item.values)
+
+                if len(vector) != self.dimension:
+                    raise RuntimeError(
+                        "Unexpected embedding dimension"
+                    )
+
+                vectors.append(vector)
+
+        if len(vectors) != len(texts):
+            raise RuntimeError(
+                "Embedding response count mismatch"
+            )
+
+        return vectors
+
+    def embed_documents(
+        self,
+        texts: list[str]
+    ) -> list[list[float]]:
+
+        return self._embed(
+            texts,
+            input_type="passage"
+        )
+
+    def embed_query(
+        self,
+        text: str
+    ) -> list[float]:
+
+        return self._embed(
+            [text],
+            input_type="query"
+        )[0]
 
 
 def get_embeddings():
+
     global _embeddings
+
     if _embeddings is None:
-        _embeddings = HuggingFaceEmbeddings(
-            model_name=settings.embedding_model,
-        )
+        _embeddings = PineconeHostedEmbeddings()
+
     return _embeddings
-
-
-
 
 def ensure_index():
     if not settings.pinecone_api_key:
