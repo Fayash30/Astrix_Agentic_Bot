@@ -74,9 +74,18 @@ export default function Login({
           onClick={onGuestLogin}
           disabled={loading}
         >
-          <Play size={17} />
-          Try live demo
-          <ArrowRight size={17} />
+          {loading ? (
+            <>
+              <Loader2 size={17} className="auth-spinner" />
+              Connecting...
+            </>
+          ) : (
+            <>
+              <Play size={17} />
+              Try live demo
+              <ArrowRight size={17} />
+            </>
+          )}
         </button>
 
         <p className="guest-description">
@@ -85,7 +94,7 @@ export default function Login({
 
         <div className="auth-divider">
           <span />
-          Owner access
+          Access your workspace
           <span />
         </div>  
 

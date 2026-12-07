@@ -29,6 +29,7 @@ export default function Sidebar({
   onOpenConversation,
   onDeleteConversation,
   onReloadHistory,
+  isOwner = false,
 }) {
   const statusLabels = {
     checking: "Connecting...",
