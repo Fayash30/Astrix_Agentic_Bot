@@ -11,7 +11,7 @@ os.environ["DATABASE_BACKEND"] = "sqlite"
 
 # Isolate API tests from real conversation data.
 TEST_DB = (
-    Path(__file__).resolve().parent
+   Path(__file__).resolve().parents[1]
     / "data"
     / "test_conversations.db"
 )

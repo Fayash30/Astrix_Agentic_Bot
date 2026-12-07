@@ -10,7 +10,7 @@ from langchain_core.messages import (
 
 
 DB_PATH = (
-    Path(__file__).resolve().parent
+   Path(__file__).resolve().parents[1]
     / "data"
     / "test_ui_history.db"
 )

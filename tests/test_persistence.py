@@ -7,7 +7,7 @@ os.environ["DATABASE_BACKEND"] = "sqlite"
 # Use a separate database to avoid polluting
 # actual Astrix conversations.
 TEST_DB = (
-    Path(__file__).resolve().parent
+   Path(__file__).resolve().parents[1]
     / "data"
     / "test_memory.db"
 )
