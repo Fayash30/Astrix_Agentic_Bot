@@ -1,539 +1,199 @@
-# Enterprise IT Support Agentic RAG Copilot
+# Astrix — Enterprise IT Support Agent
 
-An end-to-end **Forward Deployed Engineer (FDE) project** that turns a notebook-style Agentic RAG workflow into a deployable internal product using **LangGraph, FastAPI, Pinecone, Groq, Tavily, HTML, CSS, and JavaScript**.
+**A stateful, private-knowledge-first Agentic RAG assistant for enterprise IT support.**
 
----
+[![Python](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)](https://fastapi.tiangolo.com/) [![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_RAG-167D68)](https://langchain-ai.github.io/langgraph/) [![React](https://img.shields.io/badge/React-Frontend-61DAFB)](https://react.dev/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Memory-4169E1)](https://www.postgresql.org/)
 
-## 1. Business Problem
+[Live deployment](#-try-astrix-live) · [Architecture](#architecture) · [Local setup](#local-setup) · [Evaluation](#evaluation)
 
-### Customer
-**Altrais Solutions**, a fictional 1,500-employee retail company.
+> Portfolio demonstration for **Altrais Solutions**, a fictional enterprise. Guest access is configurable and may be unavailable during maintenance or when usage limits are reached. The free hosting instance may take time to wake up. Do not submit confidential information or credentials.
 
-### Problem
-The internal IT team maintains many documents: VPN instructions, password rules, MFA policy, software installation rules, laptop troubleshooting guides, and service-desk runbooks.
+## 🚀 Try Astrix live
 
-Employees still create repetitive support tickets because:
+### [Open the live demo →](https://astrix-it-agent.onrender.com)
 
-- They do not know where the correct document is.
-- Traditional keyword search returns too many results.
-- A normal chatbot may hallucinate an answer.
-- Internal documents can be incomplete or outdated.
-- Some questions require current vendor information from the public web.
+## Overview
 
-### Example
-An employee asks:
+Enterprise IT teams maintain policies, troubleshooting guides and service-desk runbooks across multiple documents. Employees need specific, reliable answers without manually searching those documents or relying on unsupported chatbot responses.
 
-> **“How do I connect to the company VPN from home?”**
+Astrix prioritizes internal knowledge, evaluates retrieved evidence and falls back to public web search when appropriate. It maintains conversation context, provides source references and exposes an execution trace so users can understand which retrieval and decision steps were taken.
 
-The answer exists in the private company KB, so the system should **not search the public internet**.
+![Private knowledge answer and execution trace](docs/images/private-kb.webp)
 
-Another employee asks:
+## Key capabilities
 
-> **“What is the latest Microsoft Teams outage guidance?”**
+- **Adaptive retrieval:** LangGraph routes requests, grades evidence, rewrites queries and performs bounded retries rather than always following a fixed retrieval pipeline.
+- **Private knowledge first:** Pinecone vector retrieval with hosted 1024-dimensional embeddings; Tavily fallback when internal evidence is insufficient.
+- **Multi-turn conversations:** Contextualized follow-up questions, persistent checkpoints, conversation history and deletion.
+- **Grounded responses:** Document references, web citations, evidence checks and abstention when support is insufficient.
+- **Domain boundaries:** IT-support routing, clarification of ambiguous requests and rejection of unrelated requests.
+- **Document ingestion:** Owner-authorized PDF, TXT, Markdown and DOCX uploads, chunking and indexing.
+- **Access controls:** Signed session cookies, owner and guest roles, conversation ownership, rate limits and persistent guest usage counters.
+- **Observability:** User-visible execution traces, audit records and a scenario-based evaluation runner.
 
-The internal KB may not contain current outage information. The system should recognize weak private evidence, use an external search, grade that evidence, and answer with an external-source warning.
+## Architecture
 
-### Business Goal
-Build a secure IT Support Copilot that:
+![Astrix system architecture](docs/images/architecture.png)
 
-1. Searches trusted private knowledge first.
-2. Checks whether retrieved evidence is good enough.
-3. Uses web search only when private knowledge is insufficient.
-4. Rewrites weak queries and retries.
-5. Generates grounded answers.
-6. Shows the decision path for transparency and debugging.
-7. Lets authorized staff add new company documents.
+React and FastAPI run on a single Render web service. LangGraph orchestrates the agent, Gemini handles language-model decisions and generation, Pinecone supplies embeddings and vector retrieval, and Tavily supplies public search evidence. Neon PostgreSQL stores checkpoints, ownership, quotas and audit records. SQLite is supported for local development.
 
----
+### Agent execution
 
-## 2. Why This Is an FDE Project
+1. Resolve references in the current question using recent conversation history.
+2. Route to IT knowledge retrieval, direct conversation, clarification or out-of-scope handling.
+3. Retrieve private knowledge and grade its relevance and sufficiency.
+4. Generate from sufficient private evidence; otherwise use privacy-filtered web search when enabled.
+5. Grade web evidence. If weak, rewrite the query and retry within the configured limit. Abstain if evidence remains insufficient or fallback is unavailable.
+6. Save the response and execution metadata to conversation memory.
 
-A Forward Deployed Engineer does more than create an LLM notebook. The FDE must turn the customer's problem into a usable product.
+### Technology stack
 
-```text
-Customer Problem
-      ↓
-Discovery & Requirements
-      ↓
-Solution Architecture
-      ↓
-Data / Knowledge Integration
-      ↓
-Agentic RAG Development
-      ↓
-API Development
-      ↓
-User Interface
-      ↓
-Security + Audit + Testing
-      ↓
-Deployment
-      ↓
-Observe + Improve
-```
+| Layer | Technology |
+|---|---|
+| Agent orchestration | LangGraph, LangChain |
+| Language model | Google Gemini (`gemini-3.5-flash-lite`, configurable) |
+| Embeddings | Pinecone Inference (`llama-text-embed-v2`, 1024 dimensions) |
+| Vector retrieval | Pinecone |
+| Web search | Tavily |
+| API | FastAPI, Uvicorn, Pydantic |
+| Frontend | React, Vite |
+| Persistence | Neon PostgreSQL, psycopg, LangGraph PostgresSaver; SQLite locally |
+| Deployment | Render, uv, npm |
 
-This repository demonstrates each layer.
+## Product walkthrough
 
----
+### Private knowledge retrieval
 
-## 3. Simple Architecture
+Ask: **Which VPN client should I use?**
 
-```text
-                   ┌─────────────────────┐
-                   │   Employee / User   │
-                   └──────────┬──────────┘
-                              │
-                              ▼
-                   ┌─────────────────────┐
-                   │ HTML/CSS/JavaScript │
-                   │      Web UI         │
-                   └──────────┬──────────┘
-                              │ POST /api/chat
-                              ▼
-                   ┌─────────────────────┐
-                   │       FastAPI       │
-                   └──────────┬──────────┘
-                              │
-                              ▼
-                   ┌─────────────────────┐
-                   │     LangGraph       │
-                   │ Agentic RAG Control │
-                   └──────────┬──────────┘
-                              │
-               ┌──────────────┴──────────────┐
-               │                             │
-               ▼                             ▼
-       ┌───────────────┐              ┌──────────────┐
-       │ Private KB    │              │ Tavily Web   │
-       │ Pinecone      │              │ Search       │
-       └───────┬───────┘              └──────┬───────┘
-               │                             │
-               └──────────────┬──────────────┘
-                              ▼
-                     ┌────────────────┐
-                     │ Gemini LLM       │
-                     │ Grounded Answer│
-                     └────────────────┘
-```
+Astrix retrieves the fictional company handbook and runbook, evaluates the evidence and answers using internal sources. The execution panel identifies the selected path.
 
----
+### External web fallback
 
-## 4. Agentic RAG Workflow
+Ask: **How do I troubleshoot Microsoft Teams error CAA20002?**
 
-This follows the same core implementation pattern as the reference notebook.
+When internal evidence is insufficient, the agent can search public sources and grade the results before generating an answer with web references.
+
+<!-- Add the verified web fallback screenshot here: docs/images/web-fallback.webp -->
+
+### Context-aware follow-up
+
+After asking about the company VPN, ask: **What if it doesn't connect?**
+
+The contextualization step resolves the reference to the VPN before retrieval. Conversations and response metadata can be restored from persistent storage.
+
+<!-- Add the verified follow-up screenshot here: docs/images/contextual-memory.webp -->
+
+## Repository structure
 
 ```text
-Question
-   ↓
-[1] Route Question
-   ├── Greeting / simple chat ─────────────→ Direct Answer
-   │
-   └── IT support question
-                ↓
-[2] Retrieve from Private Pinecone KB
-                ↓
-[3] Grade Private Evidence
-       ┌────────┴────────┐
-       │                 │
-     GOOD               WEAK
-       │                 │
-       ▼                 ▼
-Generate from KB    [4] Tavily Web Search
-                         ↓
-                  [5] Grade Web Evidence
-                    ┌────┴─────┐
-                    │          │
-                  GOOD        WEAK
-                    │          │
-                    ▼          ▼
-              Generate Web  [6] Rewrite Query
-                               ↓
-                         Retry Private KB
-                               ↓
-                        Max retry reached?
-                               ↓
-                    Insufficient Evidence
-```
-
-### Why Agentic?
-
-Normal RAG does approximately this:
-
-```text
-Question → Retrieve → Generate
-```
-
-This project makes decisions:
-
-```text
-Question
- → Route
- → Retrieve
- → Evaluate evidence
- → Choose KB or Web
- → Rewrite if needed
- → Retry
- → Generate grounded answer
-```
-
-The system therefore controls **what to do next** based on its current state.
-
----
-
-## 5. Main Technology Stack
-
-| Layer | Technology | Purpose |
-|---|---|---|
-| Agent workflow | LangGraph | Stateful routing and conditional decisions |
-| LLM | Gemini | Routing, grading, rewriting, answer generation |
-| Embeddings | HuggingFace `all-MiniLM-L6-v2` | Local 384-dimensional embeddings |
-| Vector DB | Pinecone | Private enterprise knowledge base |
-| External search | Tavily | Fallback when company KB is insufficient |
-| API | FastAPI | Backend and REST endpoints |
-| Frontend | HTML/CSS/JavaScript | Employee-facing interface |
-| Audit | SQLite | Basic decision-path logging |
-| Packaging | Docker | Reproducible deployment |
-
----
-
-## 6. Project Structure
-
-```text
-FDE_Agentic_RAG_IT_Copilot/
-│
+Astrix_Agentic_Bot/
 ├── app/
-│   ├── api/
-│   │   └── routes.py              # Chat, health and ingestion APIs
-│   │
-│   ├── core/
-│   │   ├── config.py              # Environment configuration
-│   │   └── logging.py             # Logging configuration
-│   │
-│   ├── rag/
-│   │   ├── state.py               # LangGraph state + structured decisions
-│   │   ├── vectorstore.py         # Pinecone + embeddings
-│   │   └── workflow.py            # Complete Agentic RAG graph
-│   │
-│   ├── services/
-│   │   ├── audit.py               # SQLite query audit
-│   │   └── ingestion.py           # PDF/TXT/MD/DOCX loading + chunking
-│   │
-│   └── main.py                    # FastAPI application
-│
-├── data/
-│   └── sample_kb/
-│       ├── company_it_handbook.md
-│       └── service_desk_runbook.md
-│
-├── static/
-│   ├── css/style.css
-│   └── js/app.js
-│
-├── templates/
-│   └── index.html
-│
-├── tests/
-│   └── test_ingestion.py
-│
-├── uploads/
-├── .env.example
-├── Dockerfile
-├── ingest_sample_kb.py
-├── requirements.txt
+│   ├── api/          # HTTP endpoints
+│   ├── core/         # Configuration, security, privacy and database utilities
+│   ├── rag/          # Agent state, workflow, embeddings and checkpoints
+│   ├── services/     # Ingestion, conversations, access and audit
+│   └── main.py
+├── frontend/        # React application
+├── data/sample_kb/  # Fictional IT knowledge base
+├── evaluation/      # Scenarios, metrics and evaluation runner
+├── tests/           # Regression and integration checks
+├── scripts/         # Index creation and ingestion utilities
+├── docs/images/     # Architecture and product screenshots
 ├── run.py
-└── README.md
+├── build.sh
+├── pyproject.toml
+├── uv.lock
+└── .env.example
 ```
 
----
+## Local setup
 
-## 7. Setup
-
-### Step 1 — Create virtual environment
+**Prerequisites:** Python 3.13+, uv, Node.js 22+, npm, and API credentials for Gemini, Pinecone and (when enabled) Tavily.
 
 ```bash
-python -m venv venv
+git clone https://github.com/Fayash30/Astrix_Agentic_Bot.git
+cd Astrix_Agentic_Bot
+uv sync --locked
 ```
 
-Windows:
+Copy `.env.example` to `.env` (`copy .env.example .env` on Windows CMD, or `cp .env.example .env` on macOS/Linux). Set the API keys and configuration. Use a strong owner password, a separate admin key and a random session secret of at least 32 characters.
+
+| Setting | Example / purpose |
+|---|---|
+| `GOOGLE_API_KEY`, `GOOGLE_MODEL` | Gemini credentials and `gemini-3.5-flash-lite` |
+| `PINECONE_API_KEY` | Pinecone credentials |
+| `PINECONE_INDEX_NAME` | `astrix-cloud-vectors` |
+| `PINECONE_NAMESPACE` | `company-it-kb` |
+| `EMBEDDING_MODEL` | `llama-text-embed-v2` |
+| `TAVILY_API_KEY`, `WEB_SEARCH_ENABLED` | Optional public search configuration |
+| `DATABASE_BACKEND`, `DATABASE_URL` | `sqlite` locally; `postgres` and a PostgreSQL URI for cloud |
+| `DEMO_PASSWORD`, `ADMIN_API_KEY`, `SESSION_SECRET` | Owner access and session security |
+| `SESSION_HTTPS_ONLY` | `false` locally, `true` in production |
+| `GUEST_ACCESS_ENABLED` | Enable or disable guest sessions |
+| `GUEST_QUESTION_LIMIT`, `GUEST_DAILY_QUESTION_LIMIT` | Per-guest and shared daily limits |
+
+### Initialize the knowledge base
+
+Use a new standard dense Pinecone **vector index**, with 1024 dimensions and cosine similarity. The included scripts target `astrix-cloud-vectors`; adjust configuration consistently if using another name.
 
 ```bash
-venv\Scripts\activate
+uv run python -m scripts.create_cloud_index
+uv run python -m scripts.reindex_cloud_kb
 ```
 
-macOS/Linux:
+Run ingestion against an empty namespace. The sample documents are fictional. Existing vectors created with a different embedding model must not be mixed with these embeddings.
+
+### Start the application
 
 ```bash
-source venv/bin/activate
+cd frontend
+npm ci
+npm run build
+cd ..
+uv run python run.py
 ```
 
-### Step 2 — Install dependencies
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). For frontend development, run `npm run dev` inside `frontend/` in a separate terminal.
+
+## Evaluation
+
+The evaluation runner includes a development dataset of 12 scenarios spanning 16 turns, covering internal knowledge, multi-turn context, domain boundaries, clarification and direct responses. It supports deterministic source, keyword and citation checks, latency reporting and optional LLM-based grading.
 
 ```bash
-pip install -r requirements.txt
+uv run python -m evaluation.runner --list
+uv run python -m evaluation.runner --case kb_001 --no-judge
+uv run python -m tests.test_privacy
+uv run python -m tests.test_security
+uv run python -m tests.test_hardening
+uv run python -m tests.test_guest_access
+uv run python -m tests.test_conversations
 ```
 
-### Step 3 — Configure environment
+The development guardrail suite matched the expected response route in 13/13 cases. Hosted embedding, retrieval and PostgreSQL smoke tests also passed during development. The deployed private-KB path has been demonstrated successfully. These are limited development checks, not a comprehensive accuracy or security benchmark; no full-dataset accuracy claim is made.
 
-Create a `.env` file in the project root directory with the following variables:
+Live evaluation and retrieval tests consume provider quotas. PostgreSQL tests require a dedicated test database or carefully isolated test records.
 
-```env
-# LLM API Keys
-GOOGLE_API_KEY=your_google_api_key_here
-# External Search
-TAVILY_API_KEY=your_tavily_api_key_here
+## Deployment
 
-# Vector Database (Pinecone)
-PINECONE_API_KEY=your_pinecone_api_key_here
-PINECONE_INDEX_NAME=fde-it-support-rag
-PINECONE_NAMESPACE=company-it-kb
+The application is deployed on Render using a native Python service in Oregon, with the compiled React frontend served by FastAPI. Hosted embeddings avoid local model downloads and heavyweight ML runtime dependencies.
 
-# LLM Models
-GOOGLE_MODEL=gemini-3.5-flash-lite
-EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+| Setting | Value |
+|---|---|
+| Build command | `bash build.sh` |
+| Start command | `uv run --no-sync python run.py` |
+| Application environment | `APP_ENV=production` |
+| Persistence | `DATABASE_BACKEND=postgres` |
+| Cookies | `SESSION_HTTPS_ONLY=true` |
 
-# Security
-ADMIN_API_KEY=change-me-in-production
+Configure secrets through the hosting environment. The application uses free-tier services subject to provider availability, quotas and cold starts.
 
-# Application Settings
-APP_ENV=development
-```
+## Security and limitations
 
-#### Environment Variable Reference
+Astrix is a portfolio demonstration, not a certified production enterprise security product. The private Knowledge Base contains fictional data. Evidence-handling prompts and pattern-based web-query filtering reduce some risks but do not guarantee prompt-injection resistance or prevent all sensitive-data disclosure. Questions and context may be processed by external AI services and stored in conversation or audit records. Guest limits count questions rather than exact provider requests. Do not upload real company documents or personal information.
 
-| Variable | Description | Example | Required |
-|---|---|---|---|
-| `GOOGLE_API_KEY` | API key for Gemini LLM (routing, grading, generation) | `AQ.s...` | ✅ Yes |
-| `TAVILY_API_KEY` | API key for Tavily web search | `tvly-...` | ✅ Yes |
-| `PINECONE_API_KEY` | API key for Pinecone vector database | `pckey-...` | ✅ Yes |
-| `PINECONE_INDEX_NAME` | Pinecone index name | `fde-it-support-rag` | ⚠️ Optional (default: `fde-it-support-rag`) |
-| `PINECONE_NAMESPACE` | Pinecone namespace for document isolation | `company-it-kb` | ⚠️ Optional (default: `company-it-kb`) |
-| `GOOGLE_MODEL` | gemini model identifier | `gemini-3.5-flash-lite` | ⚠️ Optional (default: `gemini-3.5-flash-lite`) |
-| `OPENAI_MODEL` | OpenAI model identifier | `gpt-4o-mini` | ⚠️ Optional (default: `gpt-4o-mini`) |
-| `EMBEDDING_MODEL` | Local Hugging Face embedding model | `sentence-transformers/all-MiniLM-L6-v2` | ⚠️ Optional (default: `sentence-transformers/all-MiniLM-L6-v2`) |
-| `ADMIN_API_KEY` | Secret key for admin endpoints (document ingestion) | `your-secure-key` | ⚠️ Optional (default: `change-me`) |
-| `APP_ENV` | Application environment | `development` or `production` | ⚠️ Optional (default: `development`) |
+## Author
 
-**⚠️ Important Security Notes:**
+**Mohamed Fayash N**
 
-- Never commit `.env` to version control. Add it to `.gitignore`.
-- Change `ADMIN_API_KEY` to a secure random value in production.
-- Use environment variables instead of hardcoding secrets.
-- Restrict API key access to only the services that need them.
-- `all-MiniLM-L6-v2` runs locally and has no per-request embedding API charge. It downloads the model the first time it runs and produces 384-dimensional vectors. If your Pinecone index uses a different dimension, configure a new index and re-ingest documents; the app will report a dimension mismatch instead of deleting the existing index.
-
-### Step 4 — Load sample company knowledge
-
-```bash
-python ingest_sample_kb.py
-```
-
-This demonstrates the RAG ingestion pipeline:
-
-```text
-Company Documents
-   ↓
-Load Documents
-   ↓
-Chunk Text
-   ↓
-HuggingFace Embeddings
-   ↓
-Pinecone Vector Database
-```
-
-### Step 5 — Run the application
-
-```bash
-python run.py
-```
-
-Open:
-
-```text
-http://127.0.0.1:8000
-```
-
-FastAPI API docs:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-## 8. Classroom Demo Scenarios
-
-### Demo A — Private KB Success
-
-Ask:
-
-> **How do I connect to the company VPN from home?**
-
-Expected path:
-
-```text
-Router → KB
-Private KB Retrieval
-KB Grade → GOOD
-Generate from Private KB
-```
-
-Teaching point:
-
-> Trusted internal company knowledge is preferred. No public web call is necessary.
-
----
-
-### Demo B — Company Policy Question
-
-Ask:
-
-> **Can IT support ask me to share my MFA code?**
-
-The internal handbook says employees must never share passwords or MFA codes with support personnel.
-
-Expected path:
-
-```text
-Router → KB
-Private KB Retrieval
-KB Grade → GOOD
-Private KB Answer
-```
-
-Teaching point:
-
-> RAG allows the model to answer using company-specific information it was never trained on.
-
----
-
-### Demo C — External / Current Information
-
-Ask:
-
-> **What is the latest Microsoft Teams outage guidance?**
-
-Expected path when internal documents do not answer it:
-
-```text
-Router → KB
-Private KB Retrieval
-KB Grade → WEAK
-Tavily Search
-Web Grade → GOOD
-Web Answer
-```
-
-Teaching point:
-
-> Agentic RAG can choose another information source rather than blindly answering from irrelevant vectors.
-
----
-
-### Demo D — Query Rewrite
-
-Ask a deliberately vague question such as:
-
-> **My work communication app is acting strange after the new update. What should I do?**
-
-If both KB and first external retrieval are weak, the workflow can rewrite the query and retry.
-
-Teaching point:
-
-> Retrieval failure does not immediately mean failure. An agent can improve the search query and try again while using a retry guard to avoid loops.
-
----
-
-### Demo E — Direct Conversation
-
-Ask:
-
-> **Hello!**
-
-Expected path:
-
-```text
-Router → DIRECT
-Direct Answer
-```
-
-Teaching point:
-
-> Not every message should trigger expensive vector search or web search.
-
----
-
-## 9. Document Upload Demo
-
-The sidebar contains **Add Company Document**.
-
-Use the `ADMIN_API_KEY` from `.env`.
-
-Upload one of:
-
-- `.pdf`
-- `.txt`
-- `.md`
-- `.docx`
-
-The backend performs:
-
-```text
-Upload
-  ↓
-Validate Type
-  ↓
-Load Text
-  ↓
-Recursive Chunking
-  ↓
-Embeddings
-  ↓
-Pinecone Indexing
-  ↓
-Immediately Available for Retrieval
-```
-
-This is useful in an FDE demonstration because the customer does not want to edit Python every time a new policy is published.
-
----
-
-## 10. API Endpoints
-
-### `GET /api/health`
-
-Health check.
-
-### `POST /api/chat`
-
-Request:
-
-```json
-{
-  "question": "How do I reset my company password?"
-}
-```
-
-Response contains:
-
-```json
-{
-  "answer": "...",
-  "source_used": "private_kb",
-  "trace": [
-    "Router → KB",
-    "Private KB retrieval → 4 chunks",
-    "KB evidence grade → GOOD",
-    "Answer generation → PRIVATE KB"
-  ],
-  "citations": []
-}
-```
-
-### `POST /api/ingest`
-
-Protected by the `X-Admin-Key` request header.
-
-Uploads a document and adds its chunks to Pinecone.
-
----
+[GitHub](https://github.com/Fayash30)
