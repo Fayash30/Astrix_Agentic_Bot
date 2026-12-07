@@ -15,6 +15,7 @@ from app.rag.state import (
     EvidenceGrade,
     ContextualizedQuestion,
 )
+from app.core.sources import source_filename
 from app.core.privacy import prepare_public_query
 
 logger = logging.getLogger(__name__)
@@ -279,8 +280,23 @@ def route_after_router(state: AgentState) -> Literal[
 
 
 def retrieve_kb(state: AgentState):
-    docs = get_retriever().invoke(state["current_query"])
-    return {"kb_docs": docs, "trace": add_trace(state, f"Private KB retrieval → {len(docs)} chunks")}
+
+    docs = get_retriever().invoke(
+        state["current_query"]
+    )
+
+    for doc in docs:
+        doc.metadata["source"] = source_filename(
+            doc.metadata.get("source")
+        )
+
+    return {
+        "kb_docs": docs,
+        "trace": add_trace(
+            state,
+            f"Private KB retrieval → {len(docs)} chunks"
+        ),
+    }
 
 def grade_kb(state: AgentState):
     if not state.get("kb_docs"):
@@ -416,7 +432,7 @@ Question: {state['contextualized_question']}\n\nPrivate KB:\n{context}
         src = d.metadata.get("source", "Private KB")
         if src not in seen:
             seen.add(src)
-            citations.append({"title": src.split("/")[-1], "url": "", "type": "private_kb"})
+            citations.append({"title": source_filename(src), "url": "", "type": "private_kb"})
     return {"answer": answer, "source_used": "private_kb", "citations": citations, "trace": add_trace(state, "Answer generation → PRIVATE KB")}
 
 def generate_from_web(state: AgentState):

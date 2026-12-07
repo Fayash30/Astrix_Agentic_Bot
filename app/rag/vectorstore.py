@@ -3,6 +3,7 @@ from pinecone import Pinecone , ServerlessSpec
 from langchain_core.embeddings import Embeddings
 from langchain_pinecone import PineconeVectorStore
 from app.core.config import get_settings
+from app.core.sources import source_filename
 
 settings = get_settings()
 
@@ -173,5 +174,12 @@ def get_retriever():
 
 
 def add_documents(chunks):
+
+    for chunk in chunks:
+        chunk.metadata["source"] = source_filename(
+            chunk.metadata.get("source")
+        )
+
     store = get_vectorstore()
+
     return store.add_documents(chunks)
