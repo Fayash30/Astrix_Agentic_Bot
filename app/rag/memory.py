@@ -4,7 +4,7 @@ import sqlite3
 
 from pathlib import Path
 
-import psycopg
+from psycopg_pool import ConnectionPool
 
 from psycopg.rows import dict_row
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -17,18 +17,26 @@ settings = get_settings()
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-
 if settings.database_backend == "postgres":
 
     if not settings.database_url:
         raise RuntimeError("DATABASE_URL is required")
 
-    connection = psycopg.connect(
-        settings.database_url,
-        autocommit=True,
-        prepare_threshold=0,
-        row_factory=dict_row,
-        connect_timeout=15,
+    connection = ConnectionPool(
+        conninfo=settings.database_url,
+        min_size=0,
+        max_size=3,
+        timeout=20,
+        max_idle=120,
+        max_lifetime=900,
+        check=ConnectionPool.check_connection,
+        kwargs={
+            "autocommit": True,
+            "prepare_threshold": 0,
+            "row_factory": dict_row,
+            "connect_timeout": 15,
+        },
+        open=True,
     )
 
     checkpointer = PostgresSaver(connection)

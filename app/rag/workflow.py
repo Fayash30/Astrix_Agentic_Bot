@@ -15,6 +15,7 @@ from app.rag.state import (
     EvidenceGrade,
     ContextualizedQuestion,
 )
+from app.core.privacy import prepare_public_query
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
@@ -321,7 +322,21 @@ def after_kb(state: AgentState) -> Literal[
 def search_web(state: AgentState):
     if not settings.web_search_enabled:
         raise RuntimeError("External web search is disabled")
-    public_query = state["question"].strip()
+    public_query = prepare_public_query(
+        state["current_query"]
+    )
+
+    if public_query is None:
+
+        return {
+            "web_results": "",
+            "citations": [],
+            "source_used": "web",
+            "trace": add_trace(
+                state,
+                "Web fallback blocked → privacy filter"
+            ),
+        }
 
     result = web_search_tool().invoke({
         "query": public_query
@@ -344,6 +359,15 @@ def search_web(state: AgentState):
     }
 
 def grade_web(state: AgentState):
+    if not state.get("web_results"):
+
+        return {
+            "web_grade": "weak",
+            "trace": add_trace(
+                state,
+                "Web evidence grade → WEAK (no evidence)"
+            ),
+        }
     grader = llm().with_structured_output(EvidenceGrade, method="json_mode")
     grade = grader.invoke(f"""
 {EVIDENCE_SECURITY}
@@ -357,6 +381,8 @@ Return valid JSON like {{"grade":"good"}}.
     return {"web_grade": grade.grade, "trace": add_trace(state, f"Web evidence grade → {grade.grade.upper()}")}
 
 def after_web(state: AgentState) -> Literal["generate_from_web", "rewrite_query", "insufficient"]:
+    if not state.get("web_results"):
+        return "insufficient"
     if state["web_grade"] == "good":
         return "generate_from_web"
     if state["retry_count"] < settings.max_retries:

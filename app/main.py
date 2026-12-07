@@ -1,8 +1,5 @@
-from pathlib import Path
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 from app.api.routes import router
 from app.core.config import get_settings, BASE_DIR
 from app.core.logging import configure_logging
@@ -10,6 +7,7 @@ from app.services.audit import init_db
 from starlette.middleware.sessions import SessionMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
+from fastapi.responses import FileResponse
 from app.core.security import limiter
 from fastapi.responses import JSONResponse
 from urllib.parse import urlsplit
@@ -103,15 +101,30 @@ app.add_exception_handler(
 
 
 app.include_router(router)
-app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
-templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
+
+if (FRONTEND_DIST / "assets").is_dir():
+
+    app.mount(
+        "/assets",
+        StaticFiles(
+            directory=str(FRONTEND_DIST / "assets")
+        ),
+        name="frontend-assets",
+    )
 
 
-@app.get("/", response_class=HTMLResponse)
-def home(request: Request):
-    return templates.TemplateResponse(
-    request=request,
-    name="index.html",
-    context={"request": request, "app_name": settings.app_name},
-)
+@app.get("/", include_in_schema=False)
+def home():
 
+    index_file = FRONTEND_DIST / "index.html"
+
+    if index_file.is_file():
+        return FileResponse(index_file)
+
+    return {
+        "application": settings.app_name,
+        "status": "Backend running",
+        "frontend": "Run npm run build in frontend",
+    }
