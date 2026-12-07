@@ -50,7 +50,7 @@ export default function useChat() {
 
   const requestInProgress = useRef(false);
   const historyInProgress = useRef(true);
-
+  const historyRefreshVersion = useRef(0);
 
   function activateConversation(id) {
     conversationId.current = id;
@@ -86,20 +86,33 @@ export default function useChat() {
   }
 
 
+
   async function refreshConversations() {
+    const version = ++historyRefreshVersion.current;
+
     try {
       const data = await getConversations();
 
-      setConversations(data.conversations || []);
+      if (version !== historyRefreshVersion.current) {
+        return null;
+      }
+
+      const items = data.conversations || [];
+
+      setConversations(items);
       setHistoryError(null);
 
-      return data.conversations || [];
+      return items;
 
     } catch (err) {
-      setHistoryError(err.message);
+      if (version === historyRefreshVersion.current) {
+        setHistoryError(err.message);
+      }
+
       return null;
     }
   }
+
 
 
   // Restore the previously active conversation
@@ -226,9 +239,9 @@ export default function useChat() {
       setSelectedTraceId(assistantMessage.id);
 
       localStorage.setItem(STORAGE_KEY, currentId);
-      
-      requestInProgress.current = false;
-      await refreshConversations();
+
+      // Refresh sidebar history without blocking chat.
+      void refreshConversations();
 
     } catch (err) {
       setError(err.message);
@@ -304,7 +317,7 @@ export default function useChat() {
 
       try {
         await deleteConversation(id);
-
+        historyRefreshVersion.current += 1;
         setConversations((prev) =>
           prev.filter(
             (item) => item.conversation_id !== id
