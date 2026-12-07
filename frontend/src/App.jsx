@@ -6,7 +6,12 @@ import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import ChatWindow from "./components/ChatWindow";
 import AgentTrace from "./components/AgentTrace";
-import { LogOut, Loader2 } from "lucide-react";
+import {
+  LogOut,
+  Loader2,
+  UserRound,
+  ShieldCheck,
+} from "lucide-react";
 import Login from "./components/Login";
 import useAuth from "./hooks/useAuth";
 import "./styles/auth.css";
@@ -18,6 +23,9 @@ function Workspace({
   onLogout,
   authLoading,
   authError,
+  role,
+  remainingQuestions,
+  onRefreshSession,
 }) {
   const {
     messages,
@@ -37,6 +45,24 @@ function Workspace({
     removeConversation,
     reloadHistory,
   } = useChat();
+  
+  const isGuest = role === "guest";
+  const isOwner = role === "owner";
+
+  const quotaExhausted =
+    isGuest && remainingQuestions === 0;
+
+  async function handleSend(question) {
+    if (quotaExhausted) return;
+
+    try {
+      await askAgent(question);
+    } finally {
+      if (isGuest) {
+        await onRefreshSession();
+      }
+    }
+  }
 
   async function handleOpenConversation(id) {
     await openConversation(id);
@@ -98,6 +124,8 @@ function Workspace({
     }
   }
   function handleUpload() {
+    if (!isOwner) return;
+
     setSidebarOpen(false);
     setUploadOpen(true);
   }
@@ -136,6 +164,7 @@ function Workspace({
           onOpenConversation={handleOpenConversation}
           onDeleteConversation={handleDeleteRequest}
           onReloadHistory={reloadHistory}
+          isOwner={isOwner}
         />
 
 
@@ -153,6 +182,29 @@ function Workspace({
           alignItems: "center",
         }}>
 
+        <span className={`session-badge ${isGuest ? "guest" : "owner"}`}>
+          {isGuest ? (
+            <UserRound size={13} />
+          ) : (
+            <ShieldCheck size={13} />
+          )}
+
+          {isGuest ? "Guest demo" : "Owner"}
+        </span>
+
+        {isGuest && (
+          <span
+            className={`guest-quota ${
+              quotaExhausted ? "exhausted" : ""
+            }`}
+            aria-live="polite"
+          >
+            {remainingQuestions === null
+              ? "Checking allowance..."
+              : `${remainingQuestions} questions available`}
+          </span>
+        )}
+  
           {authError && (
             <span className="auth-error" role="alert">
               {authError}
@@ -173,14 +225,15 @@ function Workspace({
 
         </div>
 
-        <ChatWindow
-          messages={messages}
-          isLoading={isLoading || isRestoring}
-          error={error}
-          onSend={askAgent}
-          onInspectTrace={handleInspectTrace}
-          selectedTraceId={selectedTraceId}
-        />
+      <ChatWindow
+        messages={messages}
+        isLoading={isLoading || isRestoring}
+        error={error}
+        onSend={handleSend}
+        onInspectTrace={handleInspectTrace}
+        selectedTraceId={selectedTraceId}
+        quotaExhausted={quotaExhausted}
+      />
       </main>
 
       <AgentTrace
@@ -191,7 +244,7 @@ function Workspace({
         isOpen={traceOpen}
       />
 
-      {uploadOpen && (
+      {isOwner && uploadOpen && (
         <UploadModal
           onClose={() => setUploadOpen(false)}
         />
@@ -212,11 +265,15 @@ export default function App() {
 
   const {
     authenticated,
+    role,
+    remainingQuestions,
     checking,
     loading,
     error,
     signIn,
+    signInAsGuest,
     signOut,
+    refreshSession,
   } = useAuth();
 
 
@@ -239,6 +296,7 @@ export default function App() {
     return (
       <Login
         onLogin={signIn}
+        onGuestLogin={signInAsGuest}
         loading={loading}
         error={error}
       />
@@ -247,10 +305,14 @@ export default function App() {
 
 
   return (
-    <Workspace
-      onLogout={signOut}
-      authLoading={loading}
-      authError={error}
-    />
+      <Workspace
+        key={role}
+        onLogout={signOut}
+        authLoading={loading}
+        authError={error}
+        role={role}
+        remainingQuestions={remainingQuestions}
+        onRefreshSession={refreshSession}
+      />
   );
 }

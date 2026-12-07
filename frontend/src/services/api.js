@@ -81,6 +81,16 @@ async function parseResponse(response) {
   const contentType =
     response.headers.get("content-type") || "";
 
+  if (
+    response.status === 401 &&
+    !response.url.includes("/auth/login") &&
+    !response.url.includes("/ingest")
+  ) {
+    window.dispatchEvent(
+      new Event("astrix:unauthorized")
+    );
+  }
+  
   if (!response.ok) {
     if ([502, 503, 504].includes(response.status)) {
       throw new Error(
@@ -103,16 +113,6 @@ async function parseResponse(response) {
 
     throw new Error(
       `Unable to complete the request (${response.status}).`
-    );
-  }
-
-  if (
-    response.status === 401 &&
-    !response.url.includes("/auth/login") &&
-    !response.url.includes("/ingest")
-  ) {
-    window.dispatchEvent(
-      new Event("astrix:unauthorized")
     );
   }
 
@@ -187,6 +187,15 @@ export async function getSession() {
 
 export async function logout() {
   const response = await fetch(`${API_BASE}/auth/logout`, {
+    method: "POST",
+    credentials: "same-origin",
+  });
+
+  return parseResponse(response);
+}
+
+export async function loginAsGuest() {
+  const response = await fetch(`${API_BASE}/auth/guest`, {
     method: "POST",
     credentials: "same-origin",
   });

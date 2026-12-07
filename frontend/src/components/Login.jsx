@@ -5,6 +5,7 @@ import {
   Orbit,
   Lock,
   Eye,
+  Play,
   EyeOff,
   ArrowRight,
   ShieldCheck,
@@ -17,6 +18,7 @@ import "../styles/auth.css";
 export default function Login({
   onLogin,
   loading,
+  onGuestLogin,
   error,
 }) {
 
@@ -59,12 +61,33 @@ export default function Login({
           onSubmit={handleSubmit}
         >
 
-          <h2>Welcome back</h2>
+        <h2>Welcome to Astrix</h2>
 
-          <p className="auth-description">
-            Enter your access password to continue
-            to your workspace.
-          </p>
+        <p className="auth-description">
+          Experience context-aware enterprise IT support,
+          grounded answers and intelligent web fallback.
+        </p>
+
+        <button
+          type="button"
+          className="auth-submit"
+          onClick={onGuestLogin}
+          disabled={loading}
+        >
+          <Play size={17} />
+          Try live demo
+          <ArrowRight size={17} />
+        </button>
+
+        <p className="guest-description">
+          No password or registration required.
+        </p>
+
+        <div className="auth-divider">
+          <span />
+          Owner access
+          <span />
+        </div>  
 
           <label htmlFor="access-password">
             Access password
@@ -85,7 +108,6 @@ export default function Login({
               autoComplete="current-password"
               disabled={loading}
               required
-              autoFocus
             />
 
             <button
@@ -112,7 +134,7 @@ export default function Login({
 
           <button
             type="submit"
-            className="auth-submit"
+            className="auth-owner-submit"
             disabled={loading || !password}
           >
             {loading ? (
@@ -131,15 +153,22 @@ export default function Login({
             )}
           </button>
 
-          <div className="auth-security">
-            <ShieldCheck size={15} />
-            Authorized access only
-          </div>
+        <div className="auth-security">
+          <ShieldCheck size={15} />
+          Isolated sessions · Fictional company data
+        </div>
+
+        <p className="demo-privacy">
+          This is a portfolio demonstration. Questions may
+          be processed by Google Gemini and Tavily.
+          Do not enter personal information, passwords,
+          credentials or confidential company data.
+        </p>
 
         </form>
 
         <p className="auth-footer">
-          ALTRAIS SOLUTIONS · IT WORKSPACE
+          ALTRAIS SOLUTIONS · PORTFOLIO DEMO
         </p>
 
       </div>

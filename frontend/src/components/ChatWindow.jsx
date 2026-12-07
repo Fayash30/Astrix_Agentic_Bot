@@ -36,10 +36,10 @@ const suggestions = [
     question: "What is our software installation policy?",
   },
   {
-    icon: Globe,
-    title: "Service outages",
-    description: "Microsoft Teams outage guidance",
-    question: "What is the latest Microsoft Teams outage guidance?",
+  icon: Globe,
+  title: "Web-assisted support",
+  description: "Explore external technical guidance",
+  question: "How do I troubleshoot Microsoft Teams error CAA20002?",
   },
 ];
 
@@ -50,6 +50,7 @@ export default function ChatWindow({
   onSend,
   onInspectTrace,
   selectedTraceId,
+  quotaExhausted = false,
 }) {
   const bottomRef = useRef(null);
 
@@ -90,7 +91,7 @@ export default function ChatWindow({
                     key={suggestion.title}
                     className="suggestion-card"
                     onClick={() => onSend(suggestion.question)}
-                    disabled={isLoading}
+                    disabled={isLoading || quotaExhausted}
                   >
                     <div className="suggestion-top">
                       <Icon size={21} />
@@ -158,10 +159,23 @@ export default function ChatWindow({
         )}
       </section>
 
-      <ChatInput
-        onSend={onSend}
-        isLoading={isLoading}
-      />
+      
+      {quotaExhausted ? (
+        <div
+          className="demo-limit-notice"
+          role="status"
+        >
+          The available demo question allowance has been
+          reached. You can still explore your conversations,
+          citations and agent traces.
+        </div>
+      ) : (
+        <ChatInput
+          onSend={onSend}
+          isLoading={isLoading}
+        />
+      )}
+
     </div>
   );
 }

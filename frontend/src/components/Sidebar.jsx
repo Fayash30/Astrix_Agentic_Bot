@@ -83,13 +83,15 @@ export default function Sidebar({
             AI Assistant
           </button>
 
-          <button
-            className="nav-item"
-            onClick={onUpload}
-          >
-            <FileUp size={18} />
-            Add document
-          </button>
+          {isOwner && (
+            <button
+              className="nav-item"
+              onClick={onUpload}
+            >
+              <FileUp size={18} />
+              Add document
+            </button>
+          )}
         </div>
 
         {/* Persistent conversation history */}
@@ -204,8 +206,8 @@ export default function Sidebar({
             </div>
 
             <div className="system-feature">
-              <ShieldCheck size={15} />
-              Private-only mode
+              <Globe2 size={15} />
+              Web fallback supported
             </div>
           </div>
         </div>
