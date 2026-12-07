@@ -11,6 +11,8 @@ from app.services.audit import write_audit
 from fastapi import Query
 from fastapi import Request, Depends
 from pydantic import SecretStr
+from starlette.concurrency import run_in_threadpool
+from threading import Lock
 
 from app.core.security import (
     limiter,
@@ -28,6 +30,7 @@ from app.services.conversations import (
 settings = get_settings()
 router = APIRouter(prefix="/api")
 logger = logging.getLogger(__name__)
+operation_lock = Lock()
 
 class ChatRequest(BaseModel):
     question: str = Field(
@@ -103,7 +106,11 @@ def chat(request: Request, payload: ChatRequest):
     conversation_id = (
         payload.conversation_id or uuid4()
     )
-
+    if not operation_lock.acquire(blocking=False):
+        raise HTTPException(
+            status_code=409,
+            detail="A workspace operation is in progress. Please try again."
+        )
     try:
         result = ask(
             question=payload.question,
@@ -139,6 +146,9 @@ def chat(request: Request, payload: ChatRequest):
             status_code=500,
             detail="Unable to process your request. Please try again."
         ) from e
+    finally:
+        operation_lock.release()
+
 
 
 
@@ -146,19 +156,110 @@ def chat(request: Request, payload: ChatRequest):
     "/ingest",
     dependencies=[Depends(require_session)]
 )
-async def ingest(file: UploadFile = File(...), x_admin_key: str = Header(default="")):
-    verify_admin_key(x_admin_key)
-    suffix = Path(file.filename or "").suffix.lower()
-    if suffix not in SUPPORTED:
-        raise HTTPException(status_code=400, detail=f"Supported: {', '.join(sorted(SUPPORTED))}")
-    upload_dir = Path(settings.upload_dir)
-    upload_dir.mkdir(parents=True, exist_ok=True)
-    dest = upload_dir / Path(file.filename).name
-    dest.write_bytes(await file.read())
-    docs = load_file(dest)
-    chunks = chunk_documents(docs)
-    ids = add_documents(chunks)
-    return {"message": "Document indexed", "file": dest.name, "chunks": len(chunks), "ids_created": len(ids)} 
+@limiter.limit("3/minute")
+async def ingest(
+    request: Request,
+    file: UploadFile = File(...),
+    x_admin_key: str = Header(default="")
+):
+    dest = None
+    completed = False
+    acquired = False
+
+    try:
+        verify_admin_key(x_admin_key)
+
+        filename = Path(
+            (file.filename or "").replace("\\", "/")
+        ).name
+
+        suffix = Path(filename).suffix.lower()
+
+        if suffix not in SUPPORTED:
+            raise HTTPException(
+                status_code=400,
+                detail="Unsupported document format."
+            )
+
+        if not operation_lock.acquire(blocking=False):
+            raise HTTPException(
+                status_code=409,
+                detail="A workspace operation is in progress."
+            )
+
+        acquired = True
+
+        upload_dir = Path(settings.upload_dir)
+        upload_dir.mkdir(parents=True, exist_ok=True)
+
+        dest = upload_dir / f"{uuid4().hex}_{filename}"
+
+        total_size = 0
+
+        with dest.open("xb") as output:
+            while chunk := await file.read(64 * 1024):
+                total_size += len(chunk)
+
+                if total_size > settings.max_upload_bytes:
+                    raise HTTPException(
+                        status_code=413,
+                        detail="Document exceeds the 10 MB limit."
+                    )
+
+                output.write(chunk)
+
+        if total_size == 0:
+            raise HTTPException(
+                status_code=400,
+                detail="Empty documents are not supported."
+            )
+
+        def process_document():
+            docs = load_file(dest)
+            chunks = chunk_documents(docs)
+
+            if not chunks or not any(
+                d.page_content.strip() for d in chunks
+            ):
+                raise ValueError("No readable document content")
+
+            ids = add_documents(chunks)
+
+            return len(chunks), len(ids)
+
+        chunk_count, id_count = await run_in_threadpool(
+            process_document
+        )
+
+        completed = True
+
+        return {
+            "message": "Document indexed",
+            "file": filename,
+            "chunks": chunk_count,
+            "ids_created": id_count,
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception:
+        logger.exception("Document ingestion failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to process the document."
+        )
+
+    finally:
+        try:
+            if dest is not None and not completed:
+                dest.unlink(missing_ok=True)
+        finally:
+            if acquired:
+                operation_lock.release()
+
+            await file.close()
 
 
 
@@ -195,23 +296,34 @@ def conversation_detail(conversation_id: UUID):
     return conversation
 
 
+
 @router.delete(
     "/conversations/{conversation_id}",
     dependencies=[Depends(require_session)]
 )
 def remove_conversation(conversation_id: UUID):
 
-    deleted = delete_conversation(
-        str(conversation_id)
-    )
-
-    if not deleted:
+    if not operation_lock.acquire(blocking=False):
         raise HTTPException(
-            status_code=404,
-            detail="Conversation not found"
+            status_code=409,
+            detail="A workspace operation is in progress."
         )
 
-    return {
-        "message": "Conversation deleted",
-        "conversation_id": str(conversation_id)
-    }
+    try:
+        deleted = delete_conversation(
+            str(conversation_id)
+        )
+
+        if not deleted:
+            raise HTTPException(
+                status_code=404,
+                detail="Conversation not found"
+            )
+
+        return {
+            "message": "Conversation deleted",
+            "conversation_id": str(conversation_id)
+        }
+
+    finally:
+        operation_lock.release()

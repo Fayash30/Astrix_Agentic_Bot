@@ -11,7 +11,8 @@ from starlette.middleware.sessions import SessionMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from app.core.security import limiter
-
+from fastapi.responses import JSONResponse
+from urllib.parse import urlsplit
 
 configure_logging()
 settings = get_settings()
@@ -19,6 +20,50 @@ init_db()
 
 
 app = FastAPI(title=settings.app_name, version="1.0.0")
+
+@app.middleware("http")
+async def protect_requests(request: Request, call_next):
+
+    is_api = request.url.path.startswith("/api/")
+
+    if is_api and request.method in {
+        "POST", "PUT", "PATCH", "DELETE"
+    }:
+        origin = request.headers.get("origin")
+        host = request.headers.get("host", "")
+
+        if origin:
+            parsed = urlsplit(origin)
+
+            if (
+                parsed.scheme not in {"http", "https"}
+                or parsed.netloc.lower() != host.lower()
+            ):
+                return JSONResponse(
+                    status_code=403,
+                    content={
+                        "detail": "Cross-origin request blocked"
+                    }
+                )
+
+        if request.headers.get("sec-fetch-site") == "cross-site":
+            return JSONResponse(
+                status_code=403,
+                content={
+                    "detail": "Cross-site request blocked"
+                }
+            )
+
+    response = await call_next(request)
+
+    if is_api:
+        response.headers["Cache-Control"] = "no-store"
+
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+
+    return response
 
 
 if len(settings.session_secret) < 32:
@@ -69,3 +114,4 @@ def home(request: Request):
     name="index.html",
     context={"request": request, "app_name": settings.app_name},
 )
+

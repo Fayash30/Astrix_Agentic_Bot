@@ -204,8 +204,8 @@ export default function Sidebar({
             </div>
 
             <div className="system-feature">
-              <Globe2 size={15} />
-              Web fallback enabled
+              <ShieldCheck size={15} />
+              Private-only mode
             </div>
           </div>
         </div>
