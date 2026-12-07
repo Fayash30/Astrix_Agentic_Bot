@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -14,6 +15,7 @@ class Settings(BaseSettings):
     pinecone_namespace: str = "company-it-kb"
     embedding_model: str = "llama-text-embed-v2"
     database_url: str = ""
+    database_backend: Literal["sqlite", "postgres"] = "sqlite"
     google_model: str = "gemini-3.5-flash-lite"
     top_k: int = 4
     max_retries: int = 1

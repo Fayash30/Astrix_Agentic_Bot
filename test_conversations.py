@@ -1,16 +1,13 @@
-
 import os
 from pathlib import Path
 from uuid import uuid4
-
 from langchain_core.messages import (
     HumanMessage,
     AIMessage,
 )
-
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+os.environ["DATABASE_BACKEND"] = "sqlite"
 
 # Isolate API tests from real conversation data.
 TEST_DB = (
@@ -21,14 +18,24 @@ TEST_DB = (
 
 os.environ["ASTRIX_MEMORY_DB"] = str(TEST_DB)
 
+os.environ["DATABASE_BACKEND"] = "sqlite"
+
+os.environ["ACCESS_DB_PATH"] = str(
+    TEST_DB.parent / "test_conversations_access.db"
+)
+
+os.environ["AUDIT_DB_PATH"] = str(
+    TEST_DB.parent / "test_conversations_audit.db"
+)
+
+os.environ["DEMO_PASSWORD"] = "conversation-test-password"
+os.environ["SESSION_SECRET"] = "conversation-test-secret-" * 3
+os.environ["SESSION_HTTPS_ONLY"] = "false"
+os.environ["ADMIN_API_KEY"] = "conversation-test-admin-key"
 
 from app.rag.workflow import agent_graph
 from app.rag.memory import checkpointer
-from app.api.routes import router
-
-
-app = FastAPI()
-app.include_router(router)
+from app.main import app
 
 client = TestClient(app)
 
@@ -86,6 +93,16 @@ def seed_conversation(thread_id, question, answer):
 
 def run_tests():
 
+    response = client.post(
+        "/api/auth/login",
+        json={
+            "password": "conversation-test-password"
+        },
+    )
+
+    assert response.status_code == 200, response.text
+
+    print("PASS: Owner authentication")
     seed_conversation(
         THREAD_A,
         "Which VPN client should I use?",

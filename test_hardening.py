@@ -1,11 +1,10 @@
-
 import os
 import tempfile
-
 from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
+os.environ["DATABASE_BACKEND"] = "sqlite"
 
 with tempfile.TemporaryDirectory() as directory:
 

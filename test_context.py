@@ -1,5 +1,8 @@
-
+import os
 from uuid import uuid4
+
+os.environ["DATABASE_BACKEND"] = "sqlite"
+
 from app.rag.workflow import ask, agent_graph
 
 

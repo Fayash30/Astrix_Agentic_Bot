@@ -1,11 +1,9 @@
-
 import argparse
 import os
-
 from pathlib import Path
 from langchain_core.messages import HumanMessage, AIMessage
 
-
+os.environ["DATABASE_BACKEND"] = "sqlite"
 # Use a separate database to avoid polluting
 # actual Astrix conversations.
 TEST_DB = (

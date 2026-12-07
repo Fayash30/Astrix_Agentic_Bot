@@ -1,3 +1,7 @@
+import os
+
+os.environ["DATABASE_BACKEND"] = "sqlite"
+
 from app.rag.workflow import ask
 
 result = ask("Hello, this is a live integration test. Please reply as a greeting😁.")

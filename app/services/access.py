@@ -1,10 +1,10 @@
+from contextlib import contextmanager
 
-import sqlite3
-
-from contextlib import contextmanager, closing
+from app.core.database import (
+    database_connection,
+    acquire_write_lock,
+)
 from datetime import datetime, timezone
-from pathlib import Path
-
 from fastapi import HTTPException
 
 from app.core.config import get_settings
@@ -16,34 +16,34 @@ settings = get_settings()
 @contextmanager
 def database():
 
-    path = Path(settings.access_db_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+    with database_connection(
+        settings.access_db_path
+    ) as conn:
 
-    with closing(sqlite3.connect(path, timeout=10)) as conn:
-        with conn:
+        acquire_write_lock(conn)
 
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS conversation_owners (
-                    conversation_id TEXT PRIMARY KEY,
-                    owner_id TEXT NOT NULL
-                )
-            """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS conversation_owners (
+                conversation_id TEXT PRIMARY KEY,
+                owner_id TEXT NOT NULL
+            )
+        """)
 
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS guest_usage (
-                    guest_id TEXT PRIMARY KEY,
-                    questions INTEGER NOT NULL DEFAULT 0
-                )
-            """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS guest_usage (
+                guest_id TEXT PRIMARY KEY,
+                questions INTEGER NOT NULL DEFAULT 0
+            )
+        """)
 
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS daily_usage (
-                    day TEXT PRIMARY KEY,
-                    questions INTEGER NOT NULL DEFAULT 0
-                )
-            """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS daily_usage (
+                day TEXT PRIMARY KEY,
+                questions INTEGER NOT NULL DEFAULT 0
+            )
+        """)
 
-            yield conn
+        yield conn
 
 
 def can_access(conversation_id, owner_id):
@@ -73,8 +73,6 @@ def claim_conversation(
 ):
 
     with database() as conn:
-
-        conn.execute("BEGIN IMMEDIATE")
 
         row = conn.execute(
             """
@@ -151,8 +149,6 @@ def consume_guest_question(guest_id):
 
     with database() as conn:
 
-        conn.execute("BEGIN IMMEDIATE")
-
         guest = conn.execute(
             """
             SELECT questions FROM guest_usage
@@ -189,7 +185,7 @@ def consume_guest_question(guest_id):
             INSERT INTO guest_usage (guest_id, questions)
             VALUES (?, 1)
             ON CONFLICT(guest_id)
-            DO UPDATE SET questions = questions + 1
+            DO UPDATE SET questions = guest_usage.questions + 1
             """,
             (guest_id,)
         )
@@ -199,7 +195,7 @@ def consume_guest_question(guest_id):
             INSERT INTO daily_usage (day, questions)
             VALUES (?, 1)
             ON CONFLICT(day)
-            DO UPDATE SET questions = questions + 1
+            DO UPDATE SET questions = daily_usage.questions + 1
             """,
             (today,)
         )
