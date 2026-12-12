@@ -1,7 +1,7 @@
 
 import os
 import sqlite3
-
+import atexit
 from pathlib import Path
 
 from psycopg_pool import ConnectionPool
@@ -70,5 +70,8 @@ else:
 
     checkpointer = SqliteSaver(connection)
 
+
+# Release database resources when the process exits.
+atexit.register(connection.close)
 
 checkpointer.setup()
