@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean, median
 from time import perf_counter
+from evaluation.scoring import summarize_results
 from uuid import uuid4
 
 
@@ -353,6 +354,8 @@ def main():
             results.append(row)
 
     # Aggregate results.
+    strict_summary = summarize_results(results)
+
     successful = [
         row for row in results
         if row["status"] == "completed"
@@ -461,6 +464,7 @@ def main():
         ),
 
         "summary": summary,
+        "strict_evaluation": strict_summary,
         "results": results
     }
 
@@ -518,7 +522,40 @@ def main():
         report["total_runtime_seconds"],
         "seconds"
     )
+    print("\nSTRICT DETERMINISTIC EVALUATION")
+    print("-" * 70)
 
+    print(
+        f"Passed: {strict_summary['passed_turns']}"
+        f"/{strict_summary['total_turns']}"
+    )
+
+    print(
+        f"Pass rate: {strict_summary['pass_rate']:.2f}%"
+    )
+
+    print("\nCATEGORY-WISE RESULTS")
+    print("-" * 70)
+
+    for category, stats in (
+        strict_summary["category_summary"].items()
+    ):
+        print(
+            f"{category:25} | "
+            f"{stats['passed']}/{stats['total']} | "
+            f"{stats['pass_rate']:.2f}%"
+        )
+
+    print("\nFAILURE BREAKDOWN")
+    print("-" * 70)
+
+    if strict_summary["failure_counts"]:
+        for check, count in (
+            strict_summary["failure_counts"].items()
+        ):
+            print(f"{check}: {count}")
+    else:
+        print("No failed checks.")
     print("\nReport saved:", report_path)
 
 
