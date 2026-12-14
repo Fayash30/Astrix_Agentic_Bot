@@ -1,0 +1,517 @@
+{
+  "timestamp": "2026-12-11T12:28:28.664805+00:00",
+  "top_k": 4,
+  "total_queries": 15,
+  "successful_queries": 15,
+  "failed_queries": 0,
+  "unique_retrieved_chunks": 4,
+  "sources_found": [
+    "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+    "company_it_handbook.md",
+    "service_desk_runbook.md"
+  ],
+  "chunks": [
+    {
+      "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+      "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+      "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+    },
+    {
+      "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+      "source": "company_it_handbook.md",
+      "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+    },
+    {
+      "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+      "source": "company_it_handbook.md",
+      "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+    },
+    {
+      "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+      "source": "service_desk_runbook.md",
+      "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+    }
+  ],
+  "results": [
+    {
+      "case_id": "kb_001",
+      "question": "Which VPN client should I use?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_002",
+      "question": "What is the minimum length for a company password?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_003",
+      "question": "How do I reset my company password?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_004",
+      "question": "What should I do if NovaSecure VPN fails to connect?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_005",
+      "question": "When does a remote access session expire?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_006",
+      "question": "Where should I register my device for remote access?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_007",
+      "question": "What is the emergency remote access support extension?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_008",
+      "question": "Who approves new remote access requests?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_009",
+      "question": "What MFA methods are approved by the company?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_010",
+      "question": "When can I use SMS for MFA?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_011",
+      "question": "How do I request software unavailable in the Software Portal?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_012",
+      "question": "What should I do if my company laptop is stolen?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_013",
+      "question": "How should IT handle a widespread email outage?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_014",
+      "question": "When should laptop performance issues be escalated?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case_id": "kb_015",
+      "question": "What ticket priority is assigned to a company-wide outage?",
+      "retrieved_count": 4,
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "a6020d386b3d55603c7c54ee20421d16de64b57eab3ff890f251eb72e37dae9f",
+          "source": "service_desk_runbook.md",
+          "content": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ed066446d421cee48096369bb86cd036082777f33d40f0eda579eb087cb26a51",
+          "source": "company_it_handbook.md",
+          "content": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "2f2887f50f9b6fba6d660e5bbf418f26053ba34315ceba9e89a2e287234fbb65",
+          "source": "58ee860147784e5796c38de8ee922d88_altrais_remote_access_policy.md",
+          "content": "# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "38f49738eb35be9995d0abcc46ef00f5e1f22a712f6d02f01a1a4a32bbe609a6",
+          "source": "company_it_handbook.md",
+          "content": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself."
+        }
+      ],
+      "status": "completed"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ data/astrix_memory.db-journal
 data/test_memory.db*
 
 # Generated evaluation reports
-evaluation/reports/
+# evaluation/reports/
 
 # Python cache
 __pycache__/

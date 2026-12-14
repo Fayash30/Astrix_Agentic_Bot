@@ -1,0 +1,200 @@
+{
+  "total_queries": 15,
+  "top_k": 4,
+  "unique_observed_chunks": 4,
+  "summary": {
+    "hit_at_1": 1.0,
+    "hit_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.26666666666666666,
+    "reciprocal_rank": 1.0
+  },
+  "limitations": [
+    "Small simulated enterprise knowledge base.",
+    "Relevance labels cover the observed chunks.",
+    "Recall@4 has limited discriminative value.",
+    "Retrieval metrics do not measure answer quality."
+  ],
+  "results": [
+    {
+      "case_id": "kb_001",
+      "question": "Which VPN client should I use?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.5,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_002",
+      "question": "What is the minimum length for a company password?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_003",
+      "question": "How do I reset my company password?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_004",
+      "question": "What should I do if NovaSecure VPN fails to connect?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_005",
+      "question": "When does a remote access session expire?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_006",
+      "question": "Where should I register my device for remote access?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_007",
+      "question": "What is the emergency remote access support extension?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_008",
+      "question": "Who approves new remote access requests?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_009",
+      "question": "What MFA methods are approved by the company?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_010",
+      "question": "When can I use SMS for MFA?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_011",
+      "question": "How do I request software unavailable in the Software Portal?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_012",
+      "question": "What should I do if my company laptop is stolen?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_013",
+      "question": "How should IT handle a widespread email outage?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_014",
+      "question": "When should laptop performance issues be escalated?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    },
+    {
+      "case_id": "kb_015",
+      "question": "What ticket priority is assigned to a company-wide outage?",
+      "status": "completed",
+      "metrics": {
+        "hit_at_1": 1.0,
+        "hit_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "reciprocal_rank": 1.0
+      }
+    }
+  ]
+}

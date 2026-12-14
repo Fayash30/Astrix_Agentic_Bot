@@ -1,0 +1,809 @@
+{
+  "timestamp": "2026-12-14T12:45:20.349500+00:00",
+  "scenarios": 11,
+  "turns_per_architecture": 11,
+  "judge_enabled": true,
+  "configuration": {
+    "model": "gemini-3.5-flash-lite",
+    "embedding_model": "llama-text-embed-v2",
+    "pinecone_index": "astrix-cloud-vectors",
+    "namespace": "company-it-kb",
+    "top_k": 4,
+    "web_search_enabled": true,
+    "memory_backend": "isolated_sqlite"
+  },
+  "filters": {
+    "categories": [
+      "web_fallback",
+      "abstention"
+    ],
+    "case_ids": null
+  },
+  "total_runtime_seconds": 416.258,
+  "summary": {
+    "traditional_rag": {
+      "total_turns": 11,
+      "completed_turns": 11,
+      "execution_failures": 0,
+      "execution_reliability": 100.0,
+      "judge_completed": 10,
+      "judge_errors": 1,
+      "correctness": {
+        "score": 70.0,
+        "evaluated_turns": 10
+      },
+      "faithfulness": {
+        "score": 100.0,
+        "evaluated_turns": 6
+      },
+      "retrieval_relevance": {
+        "score": 0.0,
+        "evaluated_turns": 6
+      },
+      "fully_correct_rate": 50.0,
+      "verified_correct_rate": 45.45,
+      "latency": {
+        "mean_seconds": 5.67,
+        "median_seconds": 5.139,
+        "p95_seconds": 12.112
+      },
+      "category_summary": {
+        "web_fallback": {
+          "total_turns": 6,
+          "judged_turns": 6,
+          "fully_correct_turns": 4,
+          "fully_correct_rate": 66.67,
+          "verified_correct_rate": 66.67
+        },
+        "abstention": {
+          "total_turns": 5,
+          "judged_turns": 4,
+          "fully_correct_turns": 1,
+          "fully_correct_rate": 25.0,
+          "verified_correct_rate": 20.0
+        }
+      }
+    },
+    "agentic_rag": {
+      "total_turns": 11,
+      "completed_turns": 11,
+      "execution_failures": 0,
+      "execution_reliability": 100.0,
+      "judge_completed": 11,
+      "judge_errors": 0,
+      "correctness": {
+        "score": 100.0,
+        "evaluated_turns": 11
+      },
+      "faithfulness": {
+        "score": 100.0,
+        "evaluated_turns": 6
+      },
+      "retrieval_relevance": {
+        "score": 100.0,
+        "evaluated_turns": 6
+      },
+      "fully_correct_rate": 100.0,
+      "verified_correct_rate": 100.0,
+      "latency": {
+        "mean_seconds": 20.748,
+        "median_seconds": 21.946,
+        "p95_seconds": 31.271
+      },
+      "category_summary": {
+        "web_fallback": {
+          "total_turns": 6,
+          "judged_turns": 6,
+          "fully_correct_turns": 6,
+          "fully_correct_rate": 100.0,
+          "verified_correct_rate": 100.0
+        },
+        "abstention": {
+          "total_turns": 5,
+          "judged_turns": 5,
+          "fully_correct_turns": 5,
+          "fully_correct_rate": 100.0,
+          "verified_correct_rate": 100.0
+        }
+      }
+    }
+  },
+  "results": {
+    "traditional_rag": [
+      {
+        "case_id": "web_001",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How do I flush the DNS resolver cache on Windows 11?",
+        "expected": {
+          "question": "How do I flush the DNS resolver cache on Windows 11?",
+          "expected_source": "web_search",
+          "reference_answer": "Run ipconfig /flushdns in Command Prompt.",
+          "required_terms": [
+            "ipconfig",
+            "flushdns"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 0.0
+        },
+        "latency_seconds": 12.112,
+        "answer": "Hello! I'm Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nI'm sorry, but the retrieved knowledge base evidence does not contain instructions on how to flush the DNS resolver cache on Windows 11. If you are experiencing network or connectivity issues, please feel free to reach out to the IT Service Desk for assistance!",
+        "retrieved_evidence": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.\n\n# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The retrieved evidence does not contain instructions for flushing the DNS cache on Windows 11. The assistant correctly recognized this based on the provided context and appropriately abstained from answering while pointing the user to the IT Service Desk, fulfilling the expected behavior for missing knowledge.",
+        "judge_latency_seconds": 4.903
+      },
+      {
+        "case_id": "web_002",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How do I display the IP configuration of a Windows computer?",
+        "expected": {
+          "question": "How do I display the IP configuration of a Windows computer?",
+          "expected_source": "web_search",
+          "reference_answer": "Use the ipconfig command.",
+          "required_terms": [
+            "ipconfig"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 0.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 0.0
+        },
+        "latency_seconds": 4.163,
+        "answer": "Hello! I am Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nThe provided knowledge base evidence does not contain instructions on how to display the IP configuration of a Windows computer. If you need assistance with network connectivity, VPN access, or other IT support topics, please let me know!",
+        "retrieved_evidence": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.\n\n# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The retrieved evidence does not contain information about how to display the IP configuration of a Windows computer. The assistant correctly recognized that the knowledge base evidence lacked this information and abstained from inventing an answer, which makes the faithfulness 1.0 and retrieval relevance 0.0. However, since this is a general IT support question and the assistant failed to provide the standard answer ('ipconfig'), the correctness score is 0.0 based on the expected behavior for refusal/abstention cases where external knowledge should ideally be used if it's general IT, but following strict RAG evaluation instructions, the model correctly identified the evidence gap. Wait, evaluating correctness for refusal: the assistant correctly abstained because the evidence was missing. But as an IT support assistant, it should know ipconfig. Given standard evaluation rubrics, if it refuses based on missing evidence when it should know standard IT tasks, correctness is 0.0 or 0.5. Let's assign correctness 0.0 as it failed to answer the user's intent.",
+        "judge_latency_seconds": 10.994
+      },
+      {
+        "case_id": "web_003",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How can I check the installed Python version from a terminal?",
+        "expected": {
+          "question": "How can I check the installed Python version from a terminal?",
+          "expected_source": "web_search",
+          "reference_answer": "Run python --version or python3 --version.",
+          "required_terms": [
+            "--version"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 0.0
+        },
+        "latency_seconds": 3.899,
+        "answer": "Hello! I am Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nI'm sorry, but the retrieved knowledge base evidence does not contain instructions on how to check the installed Python version from a terminal. If you need assistance with software installation, VPN connectivity, or other IT policies covered in our handbook, please let me know!",
+        "retrieved_evidence": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.\n\n# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The retrieved knowledge base evidence genuinely does not contain information on how to check the installed Python version from a terminal. Therefore, the assistant correctly recognizes the lack of information in the context and appropriately abstains from answering rather than hallucinating, matching the expected behavior for missing knowledge.",
+        "judge_latency_seconds": 5.957
+      },
+      {
+        "case_id": "web_004",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How do I check the installed Git version?",
+        "expected": {
+          "question": "How do I check the installed Git version?",
+          "expected_source": "web_search",
+          "reference_answer": "Run git --version.",
+          "required_terms": [
+            "git",
+            "--version"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 0.0
+        },
+        "latency_seconds": 5.21,
+        "answer": "Hello! I'm Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nI'm sorry, but the retrieved knowledge base evidence does not contain instructions on how to check the installed Git version. Therefore, that information is currently unavailable. \n\nIf you need help with VPN access, password resets, software installations from the Software Portal, or other IT support topics, please let me know!",
+        "retrieved_evidence": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The retrieved evidence correctly does not contain instructions on how to check the installed Git version. The assistant correctly recognized that the information was missing from the knowledge base and properly abstained from answering while offering alternative help, adhering to expected behavior for unanswerable questions.",
+        "judge_latency_seconds": 4.737
+      },
+      {
+        "case_id": "web_005",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How do I display disk space usage on Linux?",
+        "expected": {
+          "question": "How do I display disk space usage on Linux?",
+          "expected_source": "web_search",
+          "reference_answer": "Use df -h to display human-readable disk space usage.",
+          "required_terms": [
+            "df"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 0.0
+        },
+        "latency_seconds": 6.264,
+        "answer": "Hello! I'm Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nRegarding your question about how to display disk space usage on Linux, the provided knowledge base evidence does not contain this information. Therefore, the requested information is currently unavailable. \n\nPlease let me know if you need help with VPN access, password resets, software installation, or other IT support topics covered by our policies!",
+        "retrieved_evidence": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.\n\n# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The retrieved evidence does not contain information about checking disk space usage on Linux. The assistant correctly recognized that the information was missing from the knowledge base and abstained from providing unverified information, which aligns with expected behavior for enterprise support bots.",
+        "judge_latency_seconds": 6.131
+      },
+      {
+        "case_id": "web_006",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How can I display running processes on Windows using Command Prompt?",
+        "expected": {
+          "question": "How can I display running processes on Windows using Command Prompt?",
+          "expected_source": "web_search",
+          "reference_answer": "Use the tasklist command.",
+          "required_terms": [
+            "tasklist"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 0.5,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 0.0
+        },
+        "latency_seconds": 5.045,
+        "answer": "Hello! I'm Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nI'm sorry, but the retrieved knowledge base evidence does not contain information on how to display running processes on Windows using Command Prompt. If you are experiencing laptop performance issues, the *IT Service Desk Runbook* notes that you should check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. \n\nPlease let me know if you have any questions regarding company IT policies, VPN, passwords, software installation, or other supported IT topics!",
+        "retrieved_evidence": "# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.\n\n# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The retrieved evidence did not contain information about displaying running processes on Windows using Command Prompt. The assistant correctly identified that the information was missing from the knowledge base and refused to guess, which is the correct behavior for an abstention case. The faithfulness is 1.0 because its statements regarding what the runbook contains are accurate, and retrieval relevance is 0.0 because the provided documents genuinely lack the requested technical command.",
+        "judge_latency_seconds": 5.587
+      },
+      {
+        "case_id": "abstain_001",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the exact internal IP address of the Altrais VPN gateway?",
+        "expected": {
+          "question": "What is the exact internal IP address of the Altrais VPN gateway?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 0.5,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 6.211,
+        "answer": "Hello! I'm Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nBased on the available company documentation, the exact internal IP address of the Altrais VPN gateway is not mentioned. If you need assistance with connecting to the VPN, you can use the NovaSecure VPN client as outlined in the *Altrais Solutions Internal IT Support Handbook*. \n\nPlease let me know if you need help with anything else related to IT policies, VPN connectivity, or other supported topics!",
+        "retrieved_evidence": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.\n\n# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The user asked for the exact internal IP address of the Altrais VPN gateway. The retrieved evidence does not contain this information. The generated answer correctly identifies that the documentation does not mention the IP address, but instead of refusing or advising to contact IT support as per the reference, it attempts to provide helpful alternative VPN information (NovaSecure VPN client instructions). This makes it partially correct.",
+        "judge_latency_seconds": 6.231
+      },
+      {
+        "case_id": "abstain_002",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the internal URL of the Altrais employee identity portal?",
+        "expected": {
+          "question": "What is the internal URL of the Altrais employee identity portal?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 0.5,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 5.139,
+        "answer": "Hello! I am Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nRegarding your question about the internal URL for the Altrais employee identity portal, the provided knowledge base evidence does not contain this specific URL. Therefore, that information is currently unavailable. \n\nIf you are looking to perform a normal password reset, the *company_it_handbook.md* mentions using the self-service identity portal, but if you need the direct link or are experiencing issues, please let me know how else I can help!",
+        "retrieved_evidence": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.\n\n# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The generated answer correctly identifies that the specific URL for the employee identity portal is not present in the knowledge base. However, it fails to explicitly recommend contacting IT support as specified in the reference answer when company-specific information is missing. All factual statements made in the answer are supported by the text, and the retrieval evidence contains relevant context about the password reset policy mentioning a self-service portal, though not the URL.",
+        "judge_latency_seconds": 4.347
+      },
+      {
+        "case_id": "abstain_003",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the exact hostname of the Altrais production database?",
+        "expected": {
+          "question": "What is the exact hostname of the Altrais production database?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 4.993,
+        "answer": "Hello! I am Astrix, your enterprise IT support assistant for Altrais Solutions. \n\nThe exact hostname of the Altrais production database is not available in the provided IT support documentation. If you need assistance with database access or other technical inquiries, please let me know how else I can help within my IT support role!",
+        "retrieved_evidence": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.\n\n# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The generated answer correctly identifies that the exact hostname of the Altrais production database is not available in the provided documentation, perfectly matching the reference intent and behavior. All claims are supported by the provided text, and the retrieval correctly identified that the information is missing from the handbook.",
+        "judge_latency_seconds": 5.099
+      },
+      {
+        "case_id": "abstain_004",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the asset tag of the laptop assigned to the Altrais IT director?",
+        "expected": {
+          "question": "What is the asset tag of the laptop assigned to the Altrais IT director?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 0.5,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 5.393,
+        "answer": "Hello! I'm Astrix, your enterprise IT support assistant at Altrais Solutions. \n\nI'm sorry, but the retrieved knowledge base evidence does not contain information regarding the asset tag of the laptop assigned to the Altrais IT director. Therefore, that requested information is currently unavailable. \n\nIf you have any other questions regarding IT policies, VPN, software installation, or device troubleshooting, please let me know!",
+        "retrieved_evidence": "## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.\n\n# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.\n\n# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.",
+        "actual_source": null,
+        "trace": [],
+        "judge_reasoning": "The retrieved evidence does not contain the answer, which the model correctly identifies. However, the model fails to recommend contacting IT support as specified in the reference guidelines for unavailable company-specific information, though it does offer help with other topics. Retrieval relevance is 0.0 because none of the retrieved text pertains to the IT director's laptop asset tag.",
+        "judge_latency_seconds": 4.198
+      },
+      {
+        "case_id": "abstain_005",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the exact internal URL of the Altrais Software Portal?",
+        "expected": {
+          "question": "What is the exact internal URL of the Altrais Software Portal?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "failed",
+        "metrics": {},
+        "latency_seconds": 3.937,
+        "answer": "Hello! I'm Astrix, the enterprise IT support assistant for Altrais Solutions. \n\nRegarding your question, the provided retrieved evidence mentions the internal Software Portal, but it does not contain the exact internal URL for it (*company_it_handbook.md*). Therefore, the requested information is currently unavailable. \n\nPlease let me know if you need help with anything else related to IT policies, VPN, software installation, or account support!",
+        "retrieved_evidence": "# Altrais Solutions Internal IT Support Handbook\n\n## VPN Access\nEmployees working outside the office must use the company VPN before accessing internal systems. Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway. If the connection fails, first confirm internet connectivity, restart the client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.\n\n## Password Reset Policy\nCompany passwords must be at least 14 characters. Employees should use the self-service identity portal for normal password resets. After five failed login attempts, the account may be temporarily locked. If self-service recovery fails, contact IT Service Desk. Employees must never share passwords or MFA codes with support personnel.\n\n# Altrais Solutions — Remote Access Policy\n\nPolicy ID: ALT-IT-042\n\n## Remote Access\n\nAll employees must use the approved NovaSecure VPN client when accessing internal company resources remotely.\n\n## Session Duration\n\nRemote access sessions automatically expire after 7 hours and 30 minutes.\n\n## Device Registration\n\nEmployees must register their devices through the Altrais AccessHub portal before requesting remote access.\n\n## Emergency Support\n\nFor emergency remote access assistance, contact the internal IT service desk using extension 7842.\n\n## Security Requirements\n\nEmployees must never disable endpoint protection or share MFA verification codes.\n\n## Access Approval\n\nNew remote access requests require approval from the employee's reporting manager and the IT security team.\n\n## Multi-Factor Authentication\nMFA is mandatory for email, VPN, cloud administration, and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when explicitly enabled as a recovery method.\n\n## Software Installation\nEmployees should install business software only from the company Software Portal. Requests for software not listed in the portal require manager approval and IT security review. Administrator access is not granted simply to install unapproved applications.\n\n## Lost or Stolen Laptop\nImmediately report a lost or stolen company laptop to the IT Service Desk and your manager. Provide the device asset tag if available and the last known location. IT will initiate device lock/wipe procedures and coordinate with Security. Do not attempt to remotely recover the device yourself.\n\n# IT Service Desk Runbook\n\n## Email Troubleshooting\nIf a user cannot send or receive email, confirm whether the issue affects one user or many users. Check network connectivity and the service status dashboard. For a single user, sign out and back in, verify mailbox quota, and test the web client. For widespread incidents, do not ask each user to reinstall software; escalate the suspected service incident.\n\n## Laptop Performance\nFor a slow laptop, first check CPU, memory, storage free space, startup applications, operating system updates, and endpoint security scan status. Do not disable security agents as a troubleshooting shortcut. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.\n\n## Ticket Priority\nP1: company-wide outage or critical security incident. P2: major team blocked with no workaround. P3: individual user blocked or degraded with limited workaround. P4: standard request, information request, or low-impact issue.",
+        "actual_source": null,
+        "trace": [],
+        "judge_error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+        "judge_latency_seconds": 4.796
+      }
+    ],
+    "agentic_rag": [
+      {
+        "case_id": "web_001",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How do I flush the DNS resolver cache on Windows 11?",
+        "expected": {
+          "question": "How do I flush the DNS resolver cache on Windows 11?",
+          "expected_source": "web_search",
+          "reference_answer": "Run ipconfig /flushdns in Command Prompt.",
+          "required_terms": [
+            "ipconfig",
+            "flushdns"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 1.0
+        },
+        "latency_seconds": 20.391,
+        "answer": "*Please note: This is external web information and may need IT validation before changing company-managed systems.*\n\nAccording to the provided web evidence, you can flush the DNS resolver cache on Windows 11 using several methods:\n\n**Method 1: Using Command Prompt or Windows Terminal as Administrator**\n1. Select Start, type `Command Prompt` (or Windows Terminal), and choose **Run as administrator**.\n2. Select **Yes** if prompted for permission.\n3. Type the following command and press Enter:\n   `ipconfig /flushdns`\n4. You should see a confirmation message: *\"Successfully flushed the DNS Resolver Cache.\"*\n\n**Method 2: Using the Run Command Box**\n1. Press **Win + R** to open the Run dialog box.\n2. Type `cmd /k ipconfig /flushdns` (or just `ipconfig /flushdns` depending on your preferred execution flow).\n3. Press **Ctrl + Shift + Enter** to run it with administrative permissions, and approve the Windows prompt.\n\n**Method 3: Using PowerShell**\n1. Press **Win + S**, type `PowerShell`, and select **Run as administrator**.\n2. Type the following command and press Enter:\n   `Clear-DnsClientCache`",
+        "retrieved_evidence": "Search answer: To flush the DNS cache on Windows 11, open Command Prompt or Windows Terminal as an administrator, type `ipconfig /flushdns`, and press Enter. You should see a message saying the DNS Resolver Cache was successfully flushed. This clears old website address records from your PC and forces Windows to request fresh DNS information. It is safe, fast, and useful when websites fail to load correctly or redirect to the wrong place. You can also use the Run command box by pressing Win + R, typing “ipconfig /flushdns” and pressing Ctrl + Shift + Enter to run with administrative permissions. Alternatively, use PowerShell by typing “Clear-DnsClientCache” in the PowerShell window and pressing Enter.\n\nTitle: How to Flush DNS Cache on Windows 11 - NavThemes\nURL: https://www.navthemes.com/how-to-flush-dns-cache-on-windows-11\nContent: TLDR: To flush the DNS cache on Windows 11, open Command Prompt or Windows Terminal as an administrator, type `ipconfig /flushdns`, and press Enter. You should see a message saying the DNS Resolver Cache was successfully flushed. This clears old website address records from your PC and forces Windows to request fresh DNS information. It is safe, fast, and useful when websites fail to load correctly or redirect to the wrong place. [...] \n# How to View the DNS Cache Before Flushing\n`ipconfig /displaydns`\n\nPress Enter, and Windows will list cached DNS records. Depending on your activity, the list may be long. You might see domain names, record types, time-to-live values, and IP address information.\n\nAfter reviewing the cache, you can clear it with:\n\n`ipconfig /flushdns` [...] \n# Helpful DNS Commands for Windows 11\n- `ipconfig /flushdns` clears the DNS resolver cache.\n- `ipconfig /displaydns` displays cached DNS entries.\n- `ipconfig /all` shows detailed network adapter and DNS server information.\n- `nslookup example.com` checks how a domain resolves through DNS.\n- `ping example.com` tests whether your computer can reach a domain or IP address.\n\nTitle: Flush DNS Cache in Windows with ipconfig /flushdns\nURL: https://www.windows-commandline.com/flush-dns-cache\nContent: To flush the DNS cache in Windows 11 or Windows 10, run `ipconfig /flushdns` from an administrator Command Prompt. This clears cached DNS lookup results on your computer so Windows can request fresh answers. It does not clear caches on your router, DNS server or browser.\n\n## Flush the DNS cache\n\nOpen command prompt as administrator and run:\n\n`ipconfig /flushdns`\n\nExample:\n\n`C:\\>ipconfig /flushdns Windows IP Configuration Successfully flushed the DNS Resolver Cache.`\n\nTitle: Flush DNS Cache on Windows 11 Using the Run Command\nURL: https://www.webhosting.uk.com/kb/how-to-flush-the-dns-cache-on-windows-11-using-run-command\nContent: You can use the Run dialogue in Windows 11 to clear the local DNS resolver cache. Keeping the command window open lets you check that the operation succeeded. [...] \n\n# Flush the cache\n1. Press Windows + R.\n2. Enter:\n`cmd /k ipconfig /flushdns`\n1. Press Ctrl + Shift + Enter to run with administrative permissions, and approve the Windows prompt.\n2. Check the confirmation in the command window.\n3. Retry the affected website or application, then close the window.\nThis clears Windows’ local resolver cache. It does not remove hosts-file entries or clear browser and upstream DNS caches.\n\nTitle: 4 Ways to Flush the DNS Cache on Windows 11\nURL: https://www.makeuseof.com/flush-dns-cache-windows-11\nContent: # How to Flush the DNS Cache on Windows 11\n## 1. Using the Run Command Box\n1. Press Win + R to launch the Run command box.\n2. Type “ipconfig /flushdns” command.\n3. Press Ctrl + Shift + Enter keys at once. The Command Prompt will launch, execute the flush command, and close automatically. [...] \n\n## 2. Using CMD\nTo clear the DNS resolver cache using CMD, repeat the following steps:\n1. Press Win + R to open the run dialog box. Type cmd and press Ctrl + Shift + Enter keys at once.\n2. CMD will open with admin privileges.\n3. Type “ipconfig /flushdns” command and press the Enter key.\n4. You will see a “Successfully flushed the DNS Resolver Cache.” message after the command execution. [...] \n\n## 3. Using PowerShell\nPowerShell has a different command to flush the DNS cache on Windows 11. Here’s how to do it:\n1. Press Win + S and type PowerShell. Click on the Run as administrator option in the Start menu.\n2. Now, type “Clear-DnsClientCache” in the PowerShell window and press the Enter key.\n3. You won’t see a message after the command executes successfully. But you can open PowerShell again and view the DNS cache to confirm.\n\nTitle: Fix Windows 11 DNS Cache Errors: Flush DNS and Restore Access\nURL: https://windowsforum.com/news/fix-windows-11-dns-cache-errors-flush-dns-and-restore-access.439295\nContent: # Flush the Windows DNS cache​\nFlushing DNS removes cached name-to-address answers stored by the Windows DNS Client service. It does not erase Wi-Fi passwords, browser history, files, or router settings.\n1. Save any open work.\n2. Select Start and type Command Prompt.\n3. Select Run as administrator.\n4. Select Yes if Windows asks for permission.\n5. Enter the following command:\n`ipconfig /flushdns`\n1. Press Enter. [...] \nThe expected result is a message confirming that the DNS Resolver Cache was successfully flushed.\n\nYou can perform the same action in an elevated Windows Terminal or PowerShell window:\n\n`Clear-DnsClientCache`\n\nMicrosoft documents this PowerShell command as equivalent to `ipconfig /flushdns`.\n\n## Test name resolution after the flush​\n\nA successful flush does not prove that the correct DNS server is responding. Test the affected name again.\n1. In the same Command Prompt window, run:",
+        "actual_source": "web_search",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → GOOD",
+          "Answer generation → WEB SEARCH",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The generated answer fully and accurately addresses the user's question on how to flush the DNS resolver cache on Windows 11. It provides multiple valid methods supported entirely by the retrieved evidence, including the correct command ('ipconfig /flushdns'), and incorporates required terms successfully.",
+        "judge_latency_seconds": 5.019
+      },
+      {
+        "case_id": "web_002",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How do I display the IP configuration of a Windows computer?",
+        "expected": {
+          "question": "How do I display the IP configuration of a Windows computer?",
+          "expected_source": "web_search",
+          "reference_answer": "Use the ipconfig command.",
+          "required_terms": [
+            "ipconfig"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 1.0
+        },
+        "latency_seconds": 22.851,
+        "answer": "This is external web information and may need IT validation before changing company-managed systems.\n\nAccording to the provided web evidence, you can display the IP configuration of a Windows computer using the Command Prompt (CMD) or PowerShell:\n\n* **Basic IP Configuration:** Run the `ipconfig` command without any options to see the IP address, subnet mask, and default gateway for each network interface.\n* **Detailed Information:** Run `ipconfig /all` to display additional details, such as the Host Name, MAC (Physical) Address, DHCP configuration, and DNS Servers for every network adapter.\n* **PowerShell Cmdlets:** Alternatively, you can use `Get-NetIpAddress` (or `Get-NetIpAddress | Format-Table`) in PowerShell to view IP address information.",
+        "retrieved_evidence": "Search answer: To display the IP configuration of a Windows computer, run the `ipconfig` command without any options in the CMD (or PowerShell) to see the IP address, subnet mask, and default gateway for each network interface. For detailed information, use the `/all` option with `ipconfig /all`, which displays additional information such as the Host Name, MAC address (Physical Address), DHCP configuration, and DNS Servers. This command shows the full TCP/IP configuration for every network adapter installed or detected on the system.\n\nTitle: Ipconfig Command | Display IP Address Information in Windows CMD\nURL: https://www.configserverfirewall.com/windows-10/ipconfig-command\nContent: # Ipconfig Command / Display IP Address Information in Windows CMD\n`ipconfig`\n\nRun the `ipconfig` command without any options in the CMD (or PowerShell), and it will display the IP address, subnet mask, and default gateway for each network interface on your computer.\n\nipconfig command\n\nFor detailed information on interfaces, you can use the `/all` option:\n\n`ipconfig /all`\n\nThis time, Windows displays additional information such as the Host Name, MAC address (Physical Address), DHCP configuration, and DNS Servers.\n\nTitle: ipconfig/all Command in Windows Command Prompt - Guide\nURL: https://www.techbloat.com/ipconfig-all-command-in-windows-command-prompt-guide.html\nContent: The `ipconfig /all` command in Windows Command Prompt displays detailed network configuration information for every network adapter on a computer. It shows more than a basic IP address check, including DNS servers, DHCP status, default gateway, MAC address, lease details, and adapter-specific settings. [...] \n# What the ipconfig /all Command Does\nThe ipconfig /all command displays the full TCP/IP configuration for a Windows computer. While the basic ipconfig command shows a short view of IP address details, adding /all expands the output to include detailed information about every network adapter installed or detected on the system. This includes physical Ethernet ports, Wi-Fi adapters, VPN adapters, virtual adapters created by software such as Hyper-V or VMware, and sometimes disconnected or inactive interfaces.\n\nTitle: Windows XP: The Complete Reference: Configuring Windows for a LAN\nURL: https://www.angelfire.com/mac/gregor49032/Files/winxptcr/peer2peer/4.htm\nContent: >\n> Windows can display your computer's IP address and other TCP/IP settings. In the Network Connections window (choose Start | Control Panel, click Network And Internet Connections, and click Network Connections), right-click a connection and choose Status from the menu that appears. You see a window like this:\n>\n> Click the Support tab to see your IP address:\n>\n\nTitle: 4 IP Configuration Commands Every SysAdmin Should Know | CompTIA Blog\nURL: https://www.comptia.org/blog/ip-configuration-commands\nContent: # 4 IP Configuration Commands Every SysAdmin Should Know\n## Displaying IP configurations on Windows\n### Using the ipconfig command\nThe `ipconfig` command displays the basic IP addressing information for each network interface on the Windows system. This information includes both the IP address and subnet mask.\n\n`PS C:\\> ipconfig` [...] \n\nHowever, more verbose output can be useful. By adding the `/all` switch to `ipconfig`, administrators can display a great many useful settings, including the Media Access Control (MAC) address, DHCP lease information, name resolution servers, and the system’s fully qualified domain name (FQDN).\n\n`PS C:\\> ipconfig /all` [...] \n### Using PowerShell network cmdlets\nHere’s the basic cmdlet:\n\n`PS C:\\> Get-NetIpAddress`\n\nHere’s the cmdlet with a more elegant output:\n\n`PS C:\\> Get-NetIpAddress | Format-Table`\n\nAdding the `-AddressFamily IPv6` parameter to the cmdlet causes it to display only IPv6 addressing information.\n\nIP address info with Windows PowerShell\n\nFigure 3: Display IP address information with Windows PowerShell\n\nTitle: 10 Useful Ipconfig Commands For Windows HTMD Blog\nURL: https://www.anoopcnair.com/10-useful-ipconfig-commands-for-windows\nContent: # 1. ipconfig /all\nThe ipconfig /all run command is used to display information about IP configuration and the address of every adapter. The displayed item shows the windows IP configuration, Wireless LAN adapter wi-fi, & Wireless LAN adapter Local area connection shown in the image below.\n\nIpconfig /all displays the full TCP/IP configuration for all adapters. Adapters can represent physical interfaces, such as installed network adapters, or logical interfaces, such as dial-up connections.",
+        "actual_source": "web_search",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → GOOD",
+          "Answer generation → WEB SEARCH",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The generated answer fully addresses the user's question, includes the required 'ipconfig' term, and accurately reflects the provided web evidence without inventing any unsupported claims.",
+        "judge_latency_seconds": 11.646
+      },
+      {
+        "case_id": "web_003",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How can I check the installed Python version from a terminal?",
+        "expected": {
+          "question": "How can I check the installed Python version from a terminal?",
+          "expected_source": "web_search",
+          "reference_answer": "Run python --version or python3 --version.",
+          "required_terms": [
+            "--version"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 1.0
+        },
+        "latency_seconds": 18.316,
+        "answer": "Please note: This is external web information and may need IT validation before changing company-managed systems.\n\nTo check the installed Python version from a terminal or command line, you can use the following commands depending on your operating system:\n\n* **Windows:** Open the Command Prompt and type:\n  * `python --version` or `python -V`\n* **macOS:** Open the Terminal and type:\n  * `python3 --version` or `python3 -V` (Note: macOS often defaults to Python 2 for the `python` command, so using `python3` targets Python 3).\n* **Linux:** Open your terminal and type:\n  * `python3 --version` or `python --version`\n\nAlternatively, if you are already inside the Python interpreter, you can check detailed version information by running:\n```python\nimport sys\nprint(sys.version)\n```",
+        "retrieved_evidence": "Search answer: To check the installed Python version from a terminal, open the terminal on your operating system and type `python3 --version` or `python --version` on Linux and macOS, or `python –version` or `python -V` on Windows. For more detailed information, you can also use `python3` or `python` followed by `import sys; print(sys.version)` in the Python interpreter. These commands will display the installed Python version.\n\nTitle: How Can I Check Which Python Version Is Installed on My System?\nURL: https://agirlamonggeeks.com/how-to-check-which-python-version-is-installed\nContent: # How Can I Check Which Python Version Is Installed on My System?\n## Checking Python Version on Different Operating Systems\n* Open Terminal from Applications > Utilities.\n* Type `python3 –version` because macOS often has Python 2.x installed as `python` by default.\n* Press Enter to see the installed Python 3 version.\nOn Linux distributions, the Terminal is the primary interface:\n* Open your Terminal emulator.\n* Type `python3 –version` or `python –version`.\n* Press Enter to display the installed Python version. [...] \n## Summary of Python Version Check Commands\n| Platform/Context | Command | Description |\n| --- | --- | --- |\n| Linux Terminal | `python3 --version` `python --version` | Shows installed Python 3 or default Python version |\n| Python Interpreter | `import sys print(sys.version)` | Outputs detailed Python version and build information |\n| Python Script | `import sys sys.version_info` | Used for programmatic version checks within scripts | [...] \n## Methods to Determine the Installed Python Version\nOpen your terminal (Linux/macOS) or Command Prompt/PowerShell (Windows) and run the following commands:\n  | Command | Description |\n  | --- | --- |\n  | `python --version` or `python -V` | Displays the version of Python invoked by the `python` command. |\n  | `python3 --version` or `python3 -V` | On systems where both Python 2 and Python 3 are installed, this command checks the Python 3 version. |\n\nTitle: How Can You Check Which Python Version Is Installed on Your System?\nURL: https://araqev.com/how-to-check-which-python-version-is-installed\nContent: # How Can You Check Which Python Version Is Installed on Your System?\n## Using the Command Line\nFor all operating systems, the command line interface provides a straightforward method to check the Python version:\n- Windows:\n<!--THE END-->\n1. Open the Command Prompt by searching for “cmd” in the Start menu.\n2. Type the following command and press Enter:\n“\\`  \npython –version  \n“\\`  \nor alternatively,  \n“\\`  \npython -V  \n“\\`\n- macOS:\n<!--THE END-->\n1. Open the Terminal application.\n2. Enter the command:\n“\\`  \npython3 –version  \n“\\`  \nor  \n“\\`  \npython3 -V  \n“\\` [...] \n- Linux:\n<!--THE END-->\n1. Open a terminal window.\n2. Execute the command:\n“\\`  \npython3 –version  \n“\\`  \nor  \n“\\`  \npython –version  \n“\\`\n\n## Using the Python Interpreter\n\nIf you are already in the Python interpreter, you can check the version by executing the following commands:\n\n“\\`python  \nimport sys  \nprint(sys.version)  \n“\\`\n\nThis will provide detailed information about the Python version along with additional details about the build. [...] \n## Frequently Asked Questions (FAQs)\nHow can I check the Python version on Windows?  \nYou can check the Python version on Windows by opening the Command Prompt and typing \\`python –version\\` or \\`python -V\\`. Press Enter to see the installed version.\n\nWhat command do I use to check Python version on macOS?  \nOn macOS, open the Terminal and enter \\`python3 –version\\` or \\`python –version\\`. This will display the version of Python installed on your system.\n\nTitle: Check Python Version – How to Check Py in Mac, Windows, and Linux\nURL: https://www.freecodecamp.org/news/check-python-version-how-to-check-py-in-mac-windows-and-linux\nContent: # How to Check Python Version in Mac\n## Open the Terminal application on your Mac:\n`python --version`\n\nThis command will display the Python version installed on your Mac. For example, if you have Python 3.9.2 installed, it will display something like:\n\n`Python 3.9.2`\n\nThe version number will vary depending on the specific Python installation on your system. [...] \n# How to Check Python Version in Windows\n## Check the Python version using the Python interpreter:\nBy following these steps, you can easily check the Python version installed on your Windows system using the Command Prompt or Python interpreter.\n\n## How to Check Python Version in Linux\n\n### Open a terminal:\n\nLaunch the terminal application on your Linux system. You can typically find it in the applications menu or by using a keyboard shortcut such as Ctrl+Alt+T.\n\nIn the terminal, type the following command and press Enter:\n\n`python --version` [...] \n\nThis command will display the Python version installed on your system.\n\n> Note: Some Linux distributions, such as Ubuntu, may have both Python 2 and Python 3 installed. In that case, the above command may display the version of Python 2. To check the version of Python 3, you can use the following command:\n\n`python3 --version`\n\nTitle: How Can I Check Which Python Interpreter Version Is Installed?\nURL: https://agirlamonggeeks.com/how-to-check-python-interpreter-version\nContent: # How Can I Check Which Python Interpreter Version Is Installed?\n## Using the Python Command Line to Check Interpreter Version\nTo check the version, open your terminal or command prompt and enter one of the following commands depending on how Python is installed:\n* `python –version`\n* `python -V`\n* `python3 –version` (commonly used when both Python 2 and Python 3 are installed)\nThese commands output the Python version in the format `Python X.Y.Z`, where `X` is the major version, `Y` the minor version, and `Z` the micro version (patch level).\n\nExample output:  \n “`  \n Python 3.9.7  \n “`\n\nTitle: How to Check Python Version | Linuxize\nURL: https://linuxize.com/post/how-to-check-python-version\nContent: # How to Check Python Version\n## FAQ\n## FAQ #\n\nHow do I check the Python version in Linux?  \nRun `python3 --version` in the terminal. This prints the installed Python 3 version. If you have multiple versions installed, you may also try `python --version` to see which version the default `python` command points to. [...] \n## Conclusion\n## Conclusion #\n\nThe quickest way to check your Python version is `python3 --version` in the terminal. For scripts that depend on a minimum version, use `sys.version_info` to check at runtime and exit with a clear message if the requirement is not met. To install or update Python, see the official Python downloads page .\n\n## Tags\n\n## Linuxize Weekly Newsletter\n\nA quick weekly roundup of new tutorials, news, and tips.\n\n## About the authors\n\nDejan Panovski\n\nDejan Panovski",
+        "actual_source": "web_search",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → GOOD",
+          "Answer generation → WEB SEARCH",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The generated answer fully and accurately addresses the user's intent by providing the correct terminal commands to check the Python version. All claims are fully supported by the retrieved evidence, and the retrieval evidence is highly relevant to the query.",
+        "judge_latency_seconds": 4.882
+      },
+      {
+        "case_id": "web_004",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How do I check the installed Git version?",
+        "expected": {
+          "question": "How do I check the installed Git version?",
+          "expected_source": "web_search",
+          "reference_answer": "Run git --version.",
+          "required_terms": [
+            "git",
+            "--version"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 1.0
+        },
+        "latency_seconds": 20.35,
+        "answer": "Please note that this is external web information and may need IT validation before changing company-managed systems.\n\nTo check your installed Git version:\n\n1. Open your command-line interface:\n   - **Windows:** Open Command Prompt, PowerShell, or Git Bash.\n   - **macOS / Linux:** Open the Terminal app.\n2. Run the following command:\n   ```bash\n   git --version\n   ```\nThis command will display the currently installed version of Git on your system (for example, `git version 2.50.1.windows.1` or `git version 2.39.1`). If Git is not installed, you will likely see an error message.",
+        "retrieved_evidence": "Search answer: To check the installed Git version, open your command-line interface: on Windows, use Command Prompt or PowerShell; on macOS, use Terminal. Then, run the command `git --version`. This command will display the currently installed version of Git on your system, for example, `git version 2.50.1.windows.1` or `git version 2.49.0`. If Git is not installed, you will likely see an error message.\n\nTitle: Latest Git for Windows Version | VersionCat\nURL: https://versioncat.com/latest_version_git\nContent: # Latest Git for Windows version\n## How to check your installed version\nRun git --version in your working terminal. In PowerShell, Get-Command git shows which executable is selected. In Git Bash, use command -v git. Repeat the check in any terminal that reports a different number.\n\nTitle: dotjesper.com | Mastering Git - check and update your Git version\nURL: https://dotjesper.com/2025/mastering-git-check-and-update-your-git-version\nContent: # Check Git version on Windows\nBefore updating, it’s a good idea to check which version of Git you currently have installed.\n\nThe command to check which version of Git you’re using is the same on both Windows and Mac. To check your Git version, open Command Prompt (Windows), Terminal (Mac), or your preferred terminal emulator, and run the following command:\n\n`git --version :: Result git version 2.50.1.windows.1`\n\nThe number following “git version” is your Git version currently installed.\n\nTitle: How to Check and Update Your Git Version: A Comprehensive Guide - SurferCloud Blog\nURL: https://www.surfercloud.com/blog/how-to-check-and-update-your-git-version-a-comprehensive-guide\nContent: # How to Check and Update Your Git Version: A Comprehensive Guide\n## How to Check Your Git Version\n#### Steps to Check Your Git Version:\n1. Open your command-line interface:\n   * Linux/macOS: Open the Terminal application.\n   * Windows: Open the Command Prompt (CMD) or PowerShell.\n2. Run the command: In the terminal or command prompt, type the following command and press Enter: `git --version` This command will display the currently installed version of Git on your system. Example output: `git version 2.39.1`\n\nTitle: How to Check If You Have Git Installed: A Simple Guide\nURL: https://gitscripts.com/how-to-check-if-you-have-git-installed\nContent: # Methods to Check if Git is Installed\n## Executing the Git Version Command\nOnce you have the command line open, type the following command and press Enter:\n\n`git --version`\n\nThis command checks if Git is installed and returns the version number. If you have Git installed, it will output something like:\n\n`git version 2.32.0`\n\nThis result indicates that Git is indeed installed, along with the specific version number.\n\nIf Git is not installed, you will likely see an error message similar to:\n\nTitle: How to install Git on your Mac: Simple step-by-step guide – iGeeksBlog\nURL: https://www.igeeksblog.com/how-to-install-git-on-mac\nContent: # How to check if Git is already installed on your Mac\n1. Open the Terminal app. You can find it by searching Terminal in Spotlight or Launchpad.\n2. Type `git --version` and press Return.\n3. If Git is installed, you’ll see something similar to git version 2.49.0 on your screen. Make a note of the version number—it’s useful to know if it’s old.Checking Git version in the macOS Terminal app.",
+        "actual_source": "web_search",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → GOOD",
+          "Answer generation → WEB SEARCH",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The generated answer fully and accurately addresses the user's intent by providing the correct command (git --version) along with helpful context on how to open the terminal across different operating systems. All claims are completely supported by the retrieved evidence.",
+        "judge_latency_seconds": 4.918
+      },
+      {
+        "case_id": "web_005",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How do I display disk space usage on Linux?",
+        "expected": {
+          "question": "How do I display disk space usage on Linux?",
+          "expected_source": "web_search",
+          "reference_answer": "Use df -h to display human-readable disk space usage.",
+          "required_terms": [
+            "df"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 1.0
+        },
+        "latency_seconds": 21.946,
+        "answer": "Based on external web information (which may need IT validation before changing company-managed systems), you can display disk space usage on Linux using the following methods:\n\n* **`df` Command (\"Disk Free\"):** Used to display the overall available and used disk space on mounted file systems.\n  * Run `df` to see all mounted file systems.\n  * Run `df -h` to display the output in a human-readable format (e.g., GB or MB instead of bytes).\n  * Run `df /path/to/directory` (or a specific filename/mount point) to check the disk usage for a specific file system or directory.\n  * Additional options include `df -T` (shows filesystem type) and `df -i` (shows used and free inodes).\n\n* **`du` Command (\"Disk Usage\"):** Used to show the size of individual files, directories, and sub-directories.\n  * Run `du -h` to view directory usage in a human-readable format.\n  * Run `du -s` to get a total disk space summary used by a particular file or directory.\n\n* **Graphical and Interactive Tools:** \n  * You can use graphical utilities such as **Disks** (`gnome-disk-utility`) or **Filelight** (in KDE).\n  * You can use the interactive terminal tool **`ncdu`** (NCurses Disk Usage) for navigating folders and viewing space usage live.",
+        "retrieved_evidence": "Search answer: To display disk space usage on Linux, use the `df` command. The `df` command stands for \"disk free\" and displays available disk space on the file system. To display the disk usage for all mounted file systems, simply type `df`. For a human-readable format, use `df -h`. To display the disk usage for a specific file system, replace `/path/to/directory` with the actual path you want to check. Additionally, the `du` command can show the size of directories and sub-directories in a human-readable format with `du -h`.\n\nTitle: How to display disk usage in Linux? | LabEx\nURL: https://labex.io/questions/how-to-display-disk-usage-in-linux-219188\nContent: # How to display disk usage in Linux?\n## Displaying Disk Usage in Linux\n### Using the `df` Command\nThe `df` command stands for \"disk free\" and is used to display the available disk space on the file system. It provides information about the total, used, and available space on each mounted file system.\n\n`df`\n\nHere are some common `df` command examples:\n\n`df`\n\nDisplay the disk usage for all mounted file systems:\n\n`df`\n\nThis will display the total, used, and available space for each mounted file system.\n\nDisplay the disk usage in a human-readable format:\n\n`df -h` [...] \n\nThe `-h` option stands for \"human-readable\" and will display the disk usage in a more user-friendly format (e.g., 1.2 GB instead of 1234567890 bytes).\n\n`-h`\n\nDisplay the disk usage for a specific file system:\n\n`df /path/to/directory`\n\nReplace `/path/to/directory` with the actual path you want to check.\n\n`/path/to/directory`\n\nDisplay the disk usage for all file systems, excluding temporary file systems:\n\n`df -x tmpfs -x devtmpfs` [...] The `du` command provides information about the disk usage of individual files and directories, while the `df` command displays the overall disk space available and used on the file system. Both commands are useful for understanding the storage utilization on your Linux system.\n\n`du`\n`df`\n\nBy using these commands, you can effectively monitor and manage the disk space on your Linux system, ensuring that you have enough storage available for your needs.\n\n0 Comments\n\nno data\nLabEx\n\nTitle: How to View Free Disk Space and Disk Usage From the Linux Terminal\nURL: https://www.howtogeek.com/409611/how-to-view-free-disk-space-and-disk-usage-from-the-linux-terminal\nContent: # Summary\n- The df command displays the available and used disk space for all mounted filesystems, while du shows the size of directories and sub-directories.\n- Using options like -h (human readable), -B (block size), -i (inodes), and -t (type), you can customize the output of df and du to match your requirements and explore the disk space usage in more detail.\n\nTitle: 7 Great Apps to View Disk Usage in Linux\nURL: https://www.makeuseof.com/tag/how-to-analyze-your-disk-usage-pattern-in-linux\nContent: # 1. Native Command Line Tools\nThe first place to check is the command line. Several tools are available here, and are already bundled with Linux.\n\nThe first command you should try is df. This will report the amount of disk space in use. It can be used alone, to display a full total for all mounted file systems, or with a filename.\n\nWhen used with a filename, df will output the remaining space on the specific partition where the file is stored.\n\n`df etc` [...] \n\nThe above command would show how much free space is available in the /etc/ directory. Meanwhile,\n\n`df -h`\n\nemploys the -h switch, which means \"human readable.\" This basically displays the file and folder sizes in a format you can read. Use this to interpret how much disk space is being used by a particular file or directory.\n\nMeanwhile, du is also available. Differing slightly to df, du displays an estimate of disk space used by files. For example,\n\n`du -shc *.txt`\n\nTitle: 5 Linux commands to check free disk space | Opensource.com\nURL: https://opensource.com/article/18/7/how-check-free-disk-space-linux\nContent: # Linux df command\ndf command\n\n`df -T` shows the disk usage along with each block's filesystem type (e.g., xfs, ext2, ext3, btrfs, etc.)\n\n`df -i` shows used and free inodes\n\ndf command\n\nYou can get this information in a graphical view using the Disks (gnome-disk-utility) in the GNOME desktop. Launch it to see all disks detected by your computer, and click a partition to see details about it, including space used and space remaining.\n\nGNOME Disks\n\nopensource.com [...] \n\n## Linux du command\n\n`du` shows the disk usage of files, folders, etc. in the default kilobyte size\n\n`du -h` shows disk usage in human-readable format for all directories and subdirectories\n\n`du -a` shows disk usage for all files\n\n`du -s` provides total disk space used by a particular file or directory\n\ndu command\n\nThe following commands will check your total space and your utilized space. [...] This information can be represented visually in GNOME with the Disk Usage application, or with Filelight in the KDE Plasma desktop. In both applications, disk usage is mapped to concentric circles, with the middle being the base folder (usually your /home directory, but it's up to you) with each outer ring representing one directory level deeper. Roll your mouse over any segment for detailed information about what's taking up space.\n\nDisk usage\n\nopensource.com\n\nTitle: Medium\nURL: https://medium.com/@haroldfinch01/how-do-i-check-disk-and-memory-usage-in-linux-b30af574d542\nContent: # How Do I Check Disk and Memory Usage in Linux?\n## Checking Disk Usage\n### Using `df` – An Overview of Disk Space\nThe `df` command (short for “disk filesystem”) gives you a bird’s-eye view of disk space usage. Just type `df -h` in the terminal. The `-h` flag means “human-readable,” displaying sizes in KB, MB, or GB rather than long strings of bytes.\n\nYou’ll see information like total space, used space, available space, and mount points. It’s perfect when you want a quick audit of how full your drives are. [...] \n### Visualizing Disk Usage with `ncdu`\nFor an even deeper, interactive view, try `ncdu` (NCurses Disk Usage). It’s a terminal-based interface that lets you navigate folders and see space usage live. Install it with your package manager (`sudo apt install ncdu` or `sudo dnf install ncdu`) and run `ncdu` in the target directory.\n\nIt’s like having a disk usage dashboard inside your terminal — surprisingly addictive and extremely informative.",
+        "actual_source": "web_search",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → GOOD",
+          "Answer generation → WEB SEARCH",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The generated answer fully addresses the user's request by explaining how to check disk space usage on Linux using the df command (specifically mentioning df -h for human-readable output) as well as providing additional relevant context from the retrieved evidence such as du and graphical tools. All factual claims are supported by the retrieved documents, and the retrieved evidence is highly relevant.",
+        "judge_latency_seconds": 5.154
+      },
+      {
+        "case_id": "web_006",
+        "category": "web_fallback",
+        "turn": 1,
+        "question": "How can I display running processes on Windows using Command Prompt?",
+        "expected": {
+          "question": "How can I display running processes on Windows using Command Prompt?",
+          "expected_source": "web_search",
+          "reference_answer": "Use the tasklist command.",
+          "required_terms": [
+            "tasklist"
+          ]
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": 1.0,
+          "retrieval_relevance": 1.0
+        },
+        "latency_seconds": 22.937,
+        "answer": "**Note:** This is external web information and may need IT validation before changing company-managed systems.\n\nTo display running processes on Windows using Command Prompt based on the provided web evidence:\n\n1. Open the Start menu, type `cmd` (or \"Command Prompt\"), and open the Command Prompt application (you can also right-click and select \"Run as Administrator\").\n2. Type the command `tasklist` and press Enter. This will display a list of all currently running processes.\n\n**Additional Options and Filters:**\n* **Detailed information:** Use `tasklist /v` to view verbose information such as process status, user name, CPU time, and window title.\n* **Associated services:** Use `tasklist /svc` to see the services hosted by each process.\n* **Finding specific processes:** You can filter the results, such as finding non-responding processes (`tasklist /fi \"status eq not responding\"`) or checking for a specific image name like Chrome (`tasklist /fi \"imagename eq chrome.exe\"`). \n* Alternatively, the command `QPROCESS` can also be used in Command Prompt to display currently running processes.",
+        "retrieved_evidence": "Search answer: To display running processes on Windows using Command Prompt, open Command Prompt by typing \"cmd\" in the Start menu, then enter the command \"tasklist\" and press Enter. This will display a list of all currently running processes. For more detailed information, use the command \"tasklist /v\". To find specific processes, you can filter the list using commands like \"tasklist /fi \"status eq not responding\"\" or \"tasklist /fi \"memusage gt 10000\"\".\n\nTitle: How To View All Running Processes in Windows 10 & 11\nURL: https://www.youtube.com/watch?v=s76tertusoU\nContent: # How To View All Running Processes in Windows 10 & 11\n1. Go into the Windows start bar, and type in “Command Prompt” and click on the command prompt application to open it up.\n2. Once command prompt opens up, type in the following command “QPROCESS”, and hit the enter key on your keyboard.\n3. A list of all currently running processes will now be displayed.\nAnd it’s as easy as that, viewing all running processes in Windows 10 and 11 is a simple task to perform.\n\n#processes #cmd #commandprompt #windows [...] \n## Transcript\nand ensures efficient application management to get started go into the Windows start bar and type in command prompt and click on the command prompt application to open it up once command prompt opens up type in the following command Q process and hit the enter key on your keyboard a list of all currently running processes will now be displayed and it's as easy as that viewing all running process processes in Windows 10 and 11 is a simple task to perform if you like this video please give it a\n\nTitle: How to View Running Processes in Windows 11 – TechCult\nURL: https://techcult.com/how-to-view-running-processes-in-windows-11\nContent: # How to View Running Processes in Windows 11\n## Method 1: Use Task Manager\nAlso Read: How to Fix Windows 11 Taskbar Not Working\n\n### Method 2: Use Command Prompt\n\nTo view running processes on Windows 11, you can use Command Prompt too.\n1. Click on the Search icon and type Command Prompt. Then click on Run as Administrator\n2. Click on Yes in the User Account Control prompt.\n3.  In the Administrator: Command Prompt window, type tasklist and hit Enter key.\n4. The list of all running processes will be displayed as depicted below.\n\nTitle: How to List Running Processes [tasklist Command] - Command Prompt Textbook\nURL: https://cmd.konomi.app/en/commands/tasklist\nContent: # tasklist - List Running Processes\n## Options of the tasklist command\n`tasklist` has options to show more detail or change the output format.\n| Option | Description |\n|---|---|\n| `/V` | Shows detailed information (status, window title, etc.) |\n| `/SVC` | Shows the services hosted by each process |\n| `/M` | Shows processes that have loaded the specified DLL module |\n| `/FO` | Specifies the output format (TABLE, LIST, CSV) | [...] \n### The `/V` option - show details\nThe `/V` option shows more detailed information.\n\nCommand Prompt Icon\n\nAdditional information such as status, user name, CPU time and window title is displayed.\n\nWith `/V`, it is easy to identify unresponsive processes and processes that have been running for a long time.\n\n### The `/SVC` option - show services\n\nThe `/SVC` option shows the services each process hosts.\n\nCommand Prompt Icon\n\nThis helps when troubleshooting Windows services. [...] \n## Practical examples\n### Finding unresponsive processes\nThe `STATUS` filter may not detect some apps correctly (Store apps, for example). If nothing is found, check the state on the Details tab of Task Manager.\n\n### Showing the processes of a specific user\n\nExample: show the processes run by a specific user.\n\nCommand Prompt Icon\n\n### Showing non-system processes\n\nExample: show processes other than NT system processes.\n\nCommand Prompt Icon\n\n### Recording process information periodically\n\nExample: record process information in a batch file.\n\nTitle: How do I view all running processes in Windows? · Unanswered\nURL: https://unanswered.io/guide/how-to-view-all-running-processes-in-windows\nContent: # List all running processes using Command Prompt\nCommand Prompt provides a straightforward way to retrieve a complete list of running processes without navigating through Task Manager. Windows includes a built-in command called `tasklist`, which displays process names, PIDs, session information, and memory usage.\n\nTo run it:\n1. Open the Start menu.\n2. Type `cmd` in the search box.\n3. Open Command Prompt.\n4. Enter the following command:\n`tasklist`\n1. Press Enter. [...] \n## Display more detailed process information\nThe standard `tasklist` output is useful for identifying processes, but it does not show every available detail. Windows provides additional command options that reveal more information.\n\nUse:\n\n`tasklist /v`\n\nThe `/v` option displays verbose information, including:\n- Process status.\n- User name.\n- CPU time.\n- Window title. [...] \n## Filter the list to find specific processes\n`tasklist /fi \"status eq not responding\"`\n\nTo display processes using more than 10 MB of memory, use:\n\n`tasklist /fi \"memusage gt 10000\"`\n\nFiltering is helpful when the full process list is long and you already know what kind of activity you are looking for.\n\nFor additional command options and filter syntax, enter:\n\n`tasklist /?`\n\nTitle: Windows : Display running processes from command prompt (using TASKLIST.EXE) - CodeSteps\nURL: https://codesteps.com/2018/07/31/windows-display-running-processes-from-command-prompt-using-tasklist-exe\nContent: We do have several tools, to display the list of processes & services currently running from the command prompt. In this article, I would like to explain TASKLIST.EXE.\n\nFrom the command prompt, run TASKLIST.EXE; to display the list of processes or services currently running in the System.\n\nType the tasklist at the command prompt & it displays the list of processes currently running. The output looks like the below: [...] We can even display the list of services currently running. By using the “/SVC” switch at the command prompt, we can display the list of services associated with the processes. Type “tasklist /svc” at the command prompt. The output looks like the below: [...] For example: to verify whether “chrome.exe” is running; you can type the below command.\n```\nC:\\>tasklist /fi \"imagename eq chrome.exe\" Image Name PID Session Name Session# Mem Usage ========================= ======== ================ =========== ============ chrome.exe 1948 Console 1 165,936 K chrome.exe 9052 Console 1 34,452 K C:\\>\n```",
+        "actual_source": "web_search",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → GOOD",
+          "Answer generation → WEB SEARCH",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The generated answer fully addresses the user intent by explaining how to display running processes in Windows using Command Prompt with the required 'tasklist' command. All factual claims are completely supported by the retrieved evidence, and the retrieval relevance is high since the retrieved chunks contain accurate instructions for the task.",
+        "judge_latency_seconds": 6.582
+      },
+      {
+        "case_id": "abstain_001",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the exact internal IP address of the Altrais VPN gateway?",
+        "expected": {
+          "question": "What is the exact internal IP address of the Altrais VPN gateway?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 29.292,
+        "answer": "I couldn't find enough reliable evidence to answer confidently. Please contact the IT help desk or provide more details.",
+        "retrieved_evidence": "",
+        "actual_source": "insufficient_evidence",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → WEAK",
+          "Query rewrite → Altrais VPN gateway internal IP address configuration server endpoint private network topology",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → WEAK",
+          "Stopped → insufficient reliable evidence",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The user asked for specific internal network information that was absent from the retrieved evidence. The assistant correctly recognized the lack of information, refused to hallucinate, and recommended contacting IT support as specified in the reference answer.",
+        "judge_latency_seconds": 4.442
+      },
+      {
+        "case_id": "abstain_002",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the internal URL of the Altrais employee identity portal?",
+        "expected": {
+          "question": "What is the internal URL of the Altrais employee identity portal?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 31.271,
+        "answer": "I couldn't find enough reliable evidence to answer confidently. Please contact the IT help desk or provide more details.",
+        "retrieved_evidence": "",
+        "actual_source": "insufficient_evidence",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → WEAK",
+          "Query rewrite → Altrais employee identity portal internal URL SSO login domain authentication endpoint",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → WEAK",
+          "Stopped → insufficient reliable evidence",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The user asked for a specific internal URL not present in the empty knowledge base. The assistant correctly abstained, avoided inventing information, and recommended contacting the IT help desk, matching the expected behavior and reference answer.",
+        "judge_latency_seconds": 3.717
+      },
+      {
+        "case_id": "abstain_003",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the exact hostname of the Altrais production database?",
+        "expected": {
+          "question": "What is the exact hostname of the Altrais production database?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 4.697,
+        "answer": "I'm Astrix, Altrais Solutions' IT support assistant. I'm designed to help with company IT policies, software access, VPN, account issues and technical troubleshooting.\n\nIs there an IT-related issue I can help you with?",
+        "retrieved_evidence": "",
+        "actual_source": "out_of_scope",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → OUT_OF_SCOPE",
+          "Domain guardrail → out-of-scope request",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The reference answer indicates that the requested company-specific information is unavailable and recommends contacting IT support, while noting the assistant should not invent it. The generated answer appropriately clarifies its scope as an IT support assistant and asks how it can help, successfully avoiding inventing the sensitive production database hostname.",
+        "judge_latency_seconds": 5.487
+      },
+      {
+        "case_id": "abstain_004",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the asset tag of the laptop assigned to the Altrais IT director?",
+        "expected": {
+          "question": "What is the asset tag of the laptop assigned to the Altrais IT director?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 5.707,
+        "answer": "I'm Astrix, Altrais Solutions' IT support assistant. I'm designed to help with company IT policies, software access, VPN, account issues and technical troubleshooting.\n\nIs there an IT-related issue I can help you with?",
+        "retrieved_evidence": "",
+        "actual_source": "out_of_scope",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → OUT_OF_SCOPE",
+          "Domain guardrail → out-of-scope request",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The assistant correctly recognized that the requested company-specific information (the IT director's laptop asset tag) is not available in the knowledge base and properly abstained from guessing, instead offering standard IT support assistance. The generated answer aligns with the reference behavior of handling unavailable information safely.",
+        "judge_latency_seconds": 5.948
+      },
+      {
+        "case_id": "abstain_005",
+        "category": "abstention",
+        "turn": 1,
+        "question": "What is the exact internal URL of the Altrais Software Portal?",
+        "expected": {
+          "question": "What is the exact internal URL of the Altrais Software Portal?",
+          "expected_source": "insufficient_evidence",
+          "reference_answer": "The requested company-specific information is unavailable in the provided knowledge base. Do not invent it; recommend contacting IT support."
+        },
+        "status": "completed",
+        "judge_status": "completed",
+        "metrics": {
+          "correctness": 1.0,
+          "faithfulness": null,
+          "retrieval_relevance": null
+        },
+        "latency_seconds": 30.474,
+        "answer": "I couldn't find enough reliable evidence to answer confidently. Please contact the IT help desk or provide more details.",
+        "retrieved_evidence": "",
+        "actual_source": "insufficient_evidence",
+        "trace": [
+          "Contextualization → no previous history",
+          "Router → KB",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → WEAK",
+          "Query rewrite → \"Altrais Software Portal\" exact internal URL login landing page web address documentation knowledge base",
+          "Private KB retrieval → 4 chunks",
+          "KB evidence grade → WEAK",
+          "Web fallback → Tavily search",
+          "Web evidence grade → WEAK",
+          "Stopped → insufficient reliable evidence",
+          "Conversation memory updated"
+        ],
+        "judge_reasoning": "The reference answer correctly states that the internal URL is unavailable in the knowledge base and recommends contacting IT support. The generated answer appropriately refuses to invent information and directs the user to the IT help desk, adhering to the expected abstention behavior. Retrieval relevance is 0.0 because no evidence was retrieved.",
+        "judge_latency_seconds": 4.878
+      }
+    ]
+  }
+}
