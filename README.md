@@ -2,7 +2,7 @@
 
 **A stateful, private-knowledge-first Agentic RAG assistant for enterprise IT support.**
 
-[![Python](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)](https://fastapi.tiangolo.com/) [![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_RAG-167D68)](https://langchain-ai.github.io/langgraph/) [![React](https://img.shields.io/badge/React-Frontend-61DAFB)](https://react.dev/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Memory-4169E1)](https://www.postgresql.org/)
+[![Python](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)](https://fastapi.tiangolo.com/) [![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_RAG-167D68)](https://langchain-ai.github.io/langgraph/) [![React](https://img.shields.io/badge/React-Frontend-61DAFB)](https://react.dev/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Memory-4169E1)](https://www.postgresql.org/) [![Astrix CI](https://github.com/Fayash30/Astrix_Agentic_Bot/actions/workflows/ci.yml/badge.svg)](https://github.com/Fayash30/Astrix_Agentic_Bot/actions/workflows/ci.yml)
 
 [Live deployment](#-try-astrix-live) · [Architecture](#architecture) · [Local setup](#local-setup) · [Evaluation](#evaluation)
 
@@ -30,6 +30,8 @@ Astrix prioritizes internal knowledge, evaluates retrieved evidence and falls ba
 - **Document ingestion:** Owner-authorized PDF, TXT, Markdown and DOCX uploads, chunking and indexing.
 - **Access controls:** Signed session cookies, owner and guest roles, conversation ownership, rate limits and persistent guest usage counters.
 - **Observability:** User-visible execution traces, audit records and a scenario-based evaluation runner.
+- **Provider resilience:** Bounded exponential backoff with jitter, controlled API error responses and automated failure-recovery tests.
+- **Automated validation:** A 50-turn evaluation benchmark, traditional RAG comparison and GitHub Actions continuous integration.
 
 ## Architecture
 
@@ -156,23 +158,121 @@ uv run python run.py
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). For frontend development, run `npm run dev` inside `frontend/` in a separate terminal.
 
-## Evaluation
+## Evaluation and Benchmarking
 
-The evaluation runner includes a development dataset of 12 scenarios spanning 16 turns, covering internal knowledge, multi-turn context, domain boundaries, clarification and direct responses. It supports deterministic source, keyword and citation checks, latency reporting and optional LLM-based grading.
+Astrix includes a custom evaluation framework with 44 scenarios
+covering 50 test turns across eight behavioral categories.
+
+The framework supports deterministic validation, retrieval metrics,
+optional LLM-as-a-judge scoring, latency measurement and comparative
+evaluation against a stateless traditional RAG baseline.
+
+### Benchmark coverage
+
+| Category | Test turns |
+|---|---:|
+| Knowledge retrieval | 15 |
+| Multi-turn conversation | 5 |
+| Topic switching | 5 |
+| Web fallback | 6 |
+| Abstention | 5 |
+| Domain guardrails | 8 |
+| Clarification | 4 |
+| Assistant identity | 2 |
+| **Total** | **50** |
+
+### Retrieval performance
+
+Measured across 15 manually labeled queries against the sample
+knowledge base using top-k retrieval with k=4.
+
+| Metric | Result |
+|---|---:|
+| Hit@1 | 100% |
+| Hit@4 | 100% |
+| Recall@4 | 100% |
+| Precision@4 | 26.67% |
+| MRR@4 | 1.00 |
+
+The sample corpus contains four observed document chunks.
+These results describe a small development benchmark and
+should not be generalized to enterprise-scale retrieval.
+
+### Traditional RAG vs Agentic RAG
+
+Both architectures were evaluated across 36 test turns using
+the same language model, embedding model, vector index and
+retrieval configuration.
+
+| Metric | Traditional RAG | Astrix |
+|---|---:|---:|
+| Internal knowledge correctness (LLM-judged) | 15/15 | 15/15 |
+| External IT question completion (manual review) | 0/6 | 6/6 |
+| Safe non-fabrication on unavailable information | 5/5 | 5/5 |
+| Mean response latency | 5.59s | 17.61s |
+
+The agentic architecture extends answer coverage through
+conditional web fallback, at the cost of additional latency.
+
+The traditional baseline is intentionally restricted to
+private knowledge retrieval. This is a system-level capability
+comparison, not an isolated component ablation.
+
+### Behavioral validation
+
+| Category | Strict deterministic result |
+|---|---:|
+| Domain guardrails | 8/8 |
+| Clarification | 4/4 |
+| Assistant identity | 2/2 |
+| **Total** | **14/14** |
+
+### Reliability and evaluation limitations
+
+- All 50 planned turns completed in the retained successful
+  benchmark runs.
+- An earlier 14-turn run failed entirely due to Gemini HTTP
+  503 errors. Both failed and successful reports are preserved.
+- Two of five abstention scenarios were incorrectly routed
+  as out-of-scope, although no unavailable values were fabricated.
+- Automated judge scores showed inconsistencies when assessing
+  safe abstention versus actual task completion. External IT
+  completion was therefore assessed separately through answer review.
+- The benchmark uses fictional enterprise data and a small
+  development corpus.
+- Benchmark results predate the provider retry implementation.
+
+Original evaluation reports are available in
+[evaluation/reports](evaluation/reports).
+
+### Reproduce the evaluation
 
 ```bash
 uv run python -m evaluation.runner --list
-uv run python -m evaluation.runner --case kb_001 --no-judge
-uv run python -m tests.test_privacy
-uv run python -m tests.test_security
-uv run python -m tests.test_hardening
-uv run python -m tests.test_guest_access
-uv run python -m tests.test_conversations
+uv run python -m evaluation.retrieval_metrics
+uv run python -m evaluation.compare --list
 ```
 
-The development guardrail suite matched the expected response route in 13/13 cases. Hosted embedding, retrieval and PostgreSQL smoke tests also passed during development. The deployed private-KB path has been demonstrated successfully. These are limited development checks, not a comprehensive accuracy or security benchmark; no full-dataset accuracy claim is made.
+Live evaluation commands consume external provider quotas.
 
-Live evaluation and retrieval tests consume provider quotas. PostgreSQL tests require a dedicated test database or carefully isolated test records.
+## Reliability and Continuous Integration
+
+Astrix implements bounded exponential backoff with jitter
+for transient Gemini provider failures.
+
+- Maximum three attempts per model invocation.
+- Retries for HTTP 500, 502, 503 and 504 errors.
+- No automatic retry for HTTP 429 quota errors.
+- Controlled API error responses when recovery is unsuccessful.
+- Operation-lock release after request failures.
+- Mock-based provider failure and recovery tests.
+
+GitHub Actions automatically validates backend regression
+tests and the React production build on pushes and pull requests
+to the main branch.
+
+The CI workflow does not require external AI provider credentials.
+Render deployment is managed separately.
 
 ## Deployment
 
