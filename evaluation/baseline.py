@@ -7,7 +7,7 @@ from app.rag.workflow import (
     ASTRIX_IDENTITY,
     EVIDENCE_SECURITY,
 )
-
+from app.core.retry import invoke_with_retry
 from app.rag.vectorstore import get_retriever
 from app.core.sources import source_filename
 
@@ -64,7 +64,7 @@ Input data:
 Provide a concise and helpful answer.
 """
 
-    response = llm().invoke(prompt)
+    response = invoke_with_retry(llm(),prompt)
 
     answer = message_text(response)
 

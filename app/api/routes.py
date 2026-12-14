@@ -9,6 +9,8 @@ from app.rag.vectorstore import add_documents
 from app.services.ingestion import load_file, chunk_documents, SUPPORTED
 from app.services.audit import write_audit
 from fastapi import Query
+from google.genai.errors import APIError
+from app.core.retry import TRANSIENT_STATUS_CODES
 from fastapi import Request, Depends
 from pydantic import SecretStr
 from starlette.concurrency import run_in_threadpool
@@ -228,6 +230,35 @@ def chat(request: Request, payload: ChatRequest):
         )
     except HTTPException:
         raise
+    
+    except APIError as e:
+        logger.warning(
+            "Chat provider request failed: status=%s",
+            e.code,
+        )
+
+        if e.code in TRANSIENT_STATUS_CODES:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "The AI service is temporarily unavailable. "
+                    "Please try again shortly."
+                ),
+            ) from e
+
+        if e.code == 429:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "The AI service has reached its usage limit. "
+                    "Please try again later."
+                ),
+            ) from e
+
+        raise HTTPException(
+            status_code=502,
+            detail="The AI provider could not process your request.",
+        ) from e
 
     except Exception as e:
         logger.exception("Chat request failed")

@@ -1,6 +1,7 @@
 
 import json
 from pydantic import BaseModel, Field
+from app.core.retry import invoke_with_retry
 
 
 class JudgeResult(BaseModel):
@@ -117,7 +118,7 @@ def semantic_metrics(result, expected, judge):
         "retrieved_evidence": evidence
     }
 
-    evaluation = judge.invoke(f"""
+    evaluation = invoke_with_retry(judge,f"""
 You are a strict evaluator of an enterprise
 IT support RAG system.
 

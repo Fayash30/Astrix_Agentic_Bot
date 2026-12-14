@@ -1,0 +1,82 @@
+name: Astrix CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      DATABASE_BACKEND: sqlite
+      ASTRIX_MEMORY_DB: ":memory:"
+      WEB_SEARCH_ENABLED: "false"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Python
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --locked --no-install-project
+
+      - name: Validate Python syntax
+        run: uv run python -m compileall -q app evaluation
+
+      - name: Retry tests
+        run: uv run python -m unittest discover -s tests -p "test_retry.py" -v
+
+      - name: Baseline tests
+        run: uv run python -m unittest discover -s tests -p "test_baseline.py" -v
+
+      - name: Evaluation scoring tests
+        run: uv run python -m unittest discover -s tests -p "test_evaluation_scoring.py" -v
+
+      - name: Provider failure tests
+        run: uv run python -m tests.test_provider_failure
+
+      - name: Authentication tests
+        run: uv run python -m tests.test_security
+
+      - name: API hardening tests
+        run: uv run python -m tests.test_hardening
+
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build

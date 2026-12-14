@@ -10,6 +10,7 @@ from langgraph.graph import StateGraph, START, END
 from app.core.config import get_settings
 from langchain_core.rate_limiters import InMemoryRateLimiter
 from app.rag.vectorstore import get_retriever
+from app.core.retry import invoke_with_retry
 from app.rag.state import (
     AgentState,
     RouteDecision,
@@ -163,7 +164,7 @@ def contextualize_question(state: AgentState):
         method="json_mode"
     )
 
-    result = contextualizer.invoke(f"""
+    result = invoke_with_retry(contextualizer,f"""
 You are a query contextualization component for an
 enterprise IT support assistant.
 
@@ -227,7 +228,7 @@ def route_question(state: AgentState):
 
     question = state["contextualized_question"]
 
-    decision = router.invoke(f"""
+    decision = invoke_with_retry(router,f"""
 {ASTRIX_IDENTITY}
 
 Classify the user's message into exactly one route.
@@ -324,7 +325,7 @@ def grade_kb(state: AgentState):
         }
     grader = llm().with_structured_output(EvidenceGrade, method="json_mode")
     context = "\n\n".join(f"Source: {d.metadata.get('source','unknown')}\n{d.page_content}" for d in state["kb_docs"])
-    grade = grader.invoke(f"""
+    grade = invoke_with_retry(grader,f"""
 {EVIDENCE_SECURITY}
 You grade evidence for an enterprise IT support assistant.
 Question: {state['contextualized_question']}
@@ -400,7 +401,7 @@ def grade_web(state: AgentState):
             ),
         }
     grader = llm().with_structured_output(EvidenceGrade, method="json_mode")
-    grade = grader.invoke(f"""
+    grade = invoke_with_retry(grader,f"""
 {EVIDENCE_SECURITY}
 Question: {state['contextualized_question']}
 Web evidence:\n{state['web_results']}
@@ -421,7 +422,7 @@ def after_web(state: AgentState) -> Literal["generate_from_web", "rewrite_query"
     return "insufficient"
 
 def rewrite_query(state: AgentState):
-    rewritten = message_text(llm().invoke(f"""
+    rewritten = message_text(invoke_with_retry(llm(),f"""
 Rewrite this IT support question for better private knowledge retrieval and vendor web search.
 Preserve intent, add useful technical keywords, do not answer, return only the query.
 Question: {state['contextualized_question']}
@@ -434,7 +435,7 @@ Question: {state['contextualized_question']}
 
 def generate_from_kb(state: AgentState):
     context = "\n\n".join(f"[Source: {d.metadata.get('source','unknown')}]\n{d.page_content}" for d in state["kb_docs"])
-    answer = message_text(llm().invoke(f"""
+    answer = message_text(invoke_with_retry(llm(),f"""
 {EVIDENCE_SECURITY}
 You are an enterprise IT support copilot. Answer ONLY from the private company KB below.
 Be concise, actionable, and safe. If steps are present, present them clearly.
@@ -451,7 +452,7 @@ Question: {state['contextualized_question']}\n\nPrivate KB:\n{context}
     return {"answer": answer, "source_used": "private_kb", "citations": citations, "trace": add_trace(state, "Answer generation → PRIVATE KB")}
 
 def generate_from_web(state: AgentState):
-    answer = message_text(llm().invoke(f"""
+    answer = message_text(invoke_with_retry(llm(),f"""
 {EVIDENCE_SECURITY}
 You are an enterprise IT support copilot. The private company KB was insufficient.
 Answer ONLY from the web evidence below. Clearly say this is external web information and may need IT validation before changing company-managed systems.
@@ -463,7 +464,7 @@ Question: {state['contextualized_question']}\n\nWeb evidence:\n{state['web_resul
 def direct_answer(state: AgentState):
     question = state["contextualized_question"]
 
-    answer = message_text(llm().invoke(f"""
+    answer = message_text(invoke_with_retry(llm(),f"""
 {ASTRIX_IDENTITY}
 
 Respond naturally to greetings, thanks,

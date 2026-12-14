@@ -10,7 +10,7 @@ from statistics import mean, median
 from time import perf_counter
 from uuid import uuid4
 from collections import defaultdict
-
+from app.core.retry import invoke_with_retry
 
 # Isolate benchmark memory from production.
 # Must happen before importing application modules.
@@ -80,7 +80,7 @@ def judge_answer(
         "retrieved_evidence": evidence,
     }
 
-    result = judge.invoke(f"""
+    result = invoke_with_retry(judge,f"""
 You are evaluating an enterprise IT support assistant.
 
 Evaluate the answer independently of the architecture.
