@@ -1,7 +1,7 @@
 [project]
 name = "astrix-agentic-bot"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "Astrix - Enterprise IT Support Agentic RAG Assistant"
 readme = "README.md"
 authors = [
     { name = "Fayash30", email = "mohamedfayash35@gmail.com" }
